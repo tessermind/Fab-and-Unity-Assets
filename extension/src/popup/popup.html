@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fab and Unity Assets</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="eu-shell">
+    <header class="eu-top">
+      <div class="eu-brand">
+        <img src="../../icons/icon-128.png" alt="" class="eu-brand-img">
+        <span class="eu-brand-name" data-i18n="manifest_name">Fab and Unity Assets — Free Assets Auto Claim</span>
+      </div>
+      <span class="eu-build">v1.0.0</span>
+    </header>
+
+    <section class="eu-stats" aria-label="Lifetime stats">
+      <div class="eu-stat-tile eu-stat-tile-claimed">
+        <span class="eu-stat-value" id="eu-stat-claimed">0</span>
+        <span class="eu-stat-label" data-i18n="stats_claimed_title">Assets claimed</span>
+      </div>
+      <div class="eu-stat-tile eu-stat-tile-saved">
+        <span class="eu-stat-value eu-stat-value-saved" id="eu-stat-saved">≈ $0</span>
+        <span class="eu-stat-label" data-i18n="stats_saved_title">Saved</span>
+      </div>
+    </section>
+
+    <section class="eu-status">
+      <div class="eu-dot" id="eu-status-dot"></div>
+      <span id="eu-status-label" data-i18n="popup_status_checking">Checking...</span>
+    </section>
+
+    <nav class="eu-actions" aria-label="Storefronts">
+      <div class="eu-store-row">
+        <button class="eu-btn eu-store-fab" id="eu-open-fab">
+          <span class="eu-store-dot" aria-hidden="true"></span><span class="eu-store-name" data-i18n="popup_open_fab">Open FAB</span>
+        </button>
+        <button class="eu-btn eu-store-unity" id="eu-open-unity">
+          <span class="eu-store-dot" aria-hidden="true"></span><span class="eu-store-name" data-i18n="popup_open_unity">Open Unity</span>
+        </button>
+      </div>
+      <div class="eu-store-row eu-store-row-single">
+        <button class="eu-btn eu-store-superhive" id="eu-open-superhive">
+          <span class="eu-store-dot" aria-hidden="true"></span><span class="eu-store-name" data-i18n="popup_open_superhive">Open Superhive</span>
+        </button>
+      </div>
+      <button class="eu-btn eu-btn-faint" id="eu-settings">
+        <span data-i18n="popup_options">Options</span>
+      </button>
+    </nav>
+  </main>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

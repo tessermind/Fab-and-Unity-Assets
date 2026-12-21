@@ -1,0 +1,656 @@
+{
+  "accounts_fab": {
+    "message": "FAB"
+  },
+  "accounts_none": {
+    "message": "Пока не обнаружен"
+  },
+  "accounts_note": {
+    "message": "Ассеты поступают на тот аккаунт, под которым браузер сейчас авторизован. Определение аккаунтов обновляется автоматически."
+  },
+  "accounts_superhive": {
+    "message": "Superhive"
+  },
+  "accounts_title": {
+    "message": "Аккаунты"
+  },
+  "accounts_unity": {
+    "message": "Unity"
+  },
+  "assets_none_found": {
+    "message": "Бесплатные ассеты на этой странице не найдены."
+  },
+  "assets_unknown": {
+    "message": "Неизвестный ассет"
+  },
+  "badge_title_both": {
+    "message": "$1 нереализованный(х) ассет(ов) FAB, 1 новый ассет Unity"
+  },
+  "badge_title_fab": {
+    "message": "$1 нереализованный(х) бесплатный(х) ассет(ов) FAB"
+  },
+  "badge_title_unity": {
+    "message": "1 новый еженедельный ассет Unity"
+  },
+  "controller_assets_found": {
+    "message": "Найдено $1 бесплатных ассет(ов)"
+  },
+  "controller_claiming_n": {
+    "message": "Получение $1/$2..."
+  },
+  "controller_done": {
+    "message": "Готово"
+  },
+  "controller_done_summary": {
+    "message": "Готово: $1"
+  },
+  "controller_error": {
+    "message": "Ошибка — проверьте консоль"
+  },
+  "controller_no_assets_page": {
+    "message": "На этой странице нет бесплатных ассетов"
+  },
+  "controller_scanning": {
+    "message": "Сканирование..."
+  },
+  "controller_stopped": {
+    "message": "Остановлено"
+  },
+  "controller_stopping": {
+    "message": "Остановка..."
+  },
+  "controller_summary": {
+    "message": "Получено: $1, пропущено: $2, не удалось: $3 из $4"
+  },
+  "controller_summary_simple": {
+    "message": "Готово: получено $1, не удалось $2"
+  },
+  "controller_superhive_summary": {
+    "message": "$1 в корзине, $2 пропущено, $3 с ошибкой из $4"
+  },
+  "controller_waiting_page": {
+    "message": "Ожидание следующей страницы..."
+  },
+  "error_communication": {
+    "message": "Ошибка связи с расширением."
+  },
+  "error_fetch_monthly": {
+    "message": "Не удалось получить ежемесячные бесплатные ассеты."
+  },
+  "error_fetch_weekly": {
+    "message": "Не удалось получить еженедельный ассет."
+  },
+  "error_http": {
+    "message": "HTTP $1"
+  },
+  "error_network": {
+    "message": "Ошибка сети"
+  },
+  "error_no_response": {
+    "message": "Нет ответа от фонового скрипта."
+  },
+  "error_no_url": {
+    "message": "URL-адрес не указан"
+  },
+  "island_stats_line": {
+    "message": "Получено: $1 · Сэкономлено ≈ $2"
+  },
+  "manifest_description": {
+    "message": "Забирает бесплатные ассеты FAB и Unity Asset Store на аккаунт, под которым вы вошли. Не связано с Epic Games и Unity."
+  },
+  "manifest_name": {
+    "message": "Fab and Unity Assets"
+  },
+  "monthly_asset_count": {
+    "message": "$1 ассет"
+  },
+  "monthly_assets_count": {
+    "message": "Ассетов: $1"
+  },
+  "monthly_claim_free": {
+    "message": "Забрать бесплатно"
+  },
+  "monthly_claimed": {
+    "message": "Получено"
+  },
+  "monthly_claiming": {
+    "message": "Получение..."
+  },
+  "monthly_days_left": {
+    "message": "Осталось: $1 д."
+  },
+  "monthly_default_title": {
+    "message": "Временные бесплатные ассеты FAB"
+  },
+  "monthly_expired": {
+    "message": "Срок истек"
+  },
+  "monthly_hours_left": {
+    "message": "Осталось: $1 ч."
+  },
+  "monthly_no_assets": {
+    "message": "Временные бесплатные ассеты не найдены."
+  },
+  "monthly_saved_library": {
+    "message": "Сохранено в библиотеке"
+  },
+  "notif_claimed_message": {
+    "message": "Ассет «$1» добавлен в вашу библиотеку!"
+  },
+  "notif_claimed_title": {
+    "message": "Ассет FAB получен"
+  },
+  "notif_complete_title": {
+    "message": "Автополучение $1 завершено"
+  },
+  "notif_error_default": {
+    "message": "Произошла ошибка во время обработки."
+  },
+  "notif_error_title": {
+    "message": "Ошибка автополучения $1"
+  },
+  "notif_monthly_message": {
+    "message": "$1 — доступно бесплатных ассетов в этом месяце: $2!"
+  },
+  "notif_monthly_title": {
+    "message": "Доступны бесплатные ассеты FAB"
+  },
+  "onboarding_get_started": {
+    "message": "Начать"
+  },
+  "onboarding_next": {
+    "message": "Далее"
+  },
+  "onboarding_opensource_note": {
+    "message": "Это расширение имеет полностью открытый исходный код."
+  },
+  "onboarding_skip": {
+    "message": "Пропустить"
+  },
+  "onboarding_step1_body": {
+    "message": "Автоматически забирайте <strong>бесплатные игровые ассеты</strong> с FAB (Epic Games) и Unity Asset Store. Настройте один раз, а дальше расширение сделает всё само."
+  },
+  "onboarding_step1_chip": {
+    "message": "Работает с FAB и Unity Asset Store"
+  },
+  "onboarding_step2_body": {
+    "message": "Каждый месяц FAB предлагает <strong>бесплатные ассеты на ограниченное время</strong>. Расширение находит их и может автоматически забирать — до 3 раз в месяц."
+  },
+  "onboarding_step2_chip": {
+    "message": "Автополучение запускается каждые 6 часов"
+  },
+  "onboarding_step2_headline": {
+    "message": "Ежемесячные бесплатные\nассеты FAB"
+  },
+  "onboarding_step3_body": {
+    "message": "Каждую неделю Unity раздает <strong>бесплатный премиум-ассет</strong> по промокоду. Расширение автоматически находит его, чтобы вы ничего не пропустили."
+  },
+  "onboarding_step3_chip": {
+    "message": "Копирование промокода в один клик"
+  },
+  "onboarding_step3_headline": {
+    "message": "Еженедельный бесплатный\nассет Unity"
+  },
+  "onboarding_step4_body": {
+    "message": "Ведите <strong>историю с поиском</strong> по каждому полученному ассету. Фильтруйте результаты по FAB или Unity, экспортируйте в JSON и контролируйте вашу коллекцию."
+  },
+  "onboarding_step4_chip": {
+    "message": "Локально сохраняется до 500 записей"
+  },
+  "onboarding_step4_headline": {
+    "message": "Отслеживайте каждое\nполучение"
+  },
+  "onboarding_step_label": {
+    "message": "Шаг $1 из $2"
+  },
+  "onboarding_welcome_headline": {
+    "message": "Добро пожаловать в<br>Fab and Unity Assets"
+  },
+  "options_autostart": {
+    "message": "Автостарт"
+  },
+  "options_autostart_desc": {
+    "message": "Автоматически запускать получение при посещении поддерживаемых сайтов"
+  },
+  "options_claim_history": {
+    "message": "История получения"
+  },
+  "options_claim_history_desc": {
+    "message": "Отслеживание полученных ассетов: история с поиском, счетчики и прямые ссылки"
+  },
+  "options_default_license": {
+    "message": "Лицензия по умолчанию"
+  },
+  "options_default_license_desc": {
+    "message": "Предпочтительный тип лицензии при получении бесплатных ассетов"
+  },
+  "options_fab_auto_claim": {
+    "message": "Автополучение ежемесячных раздач"
+  },
+  "options_fab_auto_claim_desc": {
+    "message": "Автоматически забирать бесплатные ассеты FAB с ограниченным временем действия при обнаружении (до 3 раз в месяц)"
+  },
+  "options_feature_tour": {
+    "message": "Обзор функций"
+  },
+  "options_feature_tour_desc": {
+    "message": "Повторить приветственный тур, чтобы узнать обо всех возможностях"
+  },
+  "options_footer": {
+    "message": "Fab and Unity Assets"
+  },
+  "options_hide_owned": {
+    "message": "Скрывать приобретенные ассеты"
+  },
+  "options_hide_owned_desc": {
+    "message": "Автоматически скрывать ассеты, которые уже добавлены в библиотеку, при просмотре"
+  },
+  "options_history_clear": {
+    "message": "Очистить всё"
+  },
+  "options_history_empty": {
+    "message": "Полученных ассетов пока нет. Начните собирать их, чтобы здесь появилась история."
+  },
+  "options_history_export": {
+    "message": "Экспорт"
+  },
+  "options_history_fab": {
+    "message": "FAB"
+  },
+  "options_history_loading": {
+    "message": "Загрузка истории..."
+  },
+  "options_history_search": {
+    "message": "Поиск полученных ассетов..."
+  },
+  "options_history_superhive": {
+    "message": "Superhive"
+  },
+  "options_history_title": {
+    "message": "История получения"
+  },
+  "options_history_unity": {
+    "message": "Unity"
+  },
+  "options_language": {
+    "message": "Язык"
+  },
+  "options_language_auto": {
+    "message": "По умолчанию (браузер)"
+  },
+  "options_language_desc": {
+    "message": "Изменить язык интерфейса расширения"
+  },
+  "options_max_retries": {
+    "message": "Макс. число попыток"
+  },
+  "options_max_retries_desc": {
+    "message": "Количество повторных попыток при сбое (0–5)"
+  },
+  "options_monthly_loading": {
+    "message": "Получение списка бесплатных ассетов этого месяца..."
+  },
+  "options_monthly_refresh": {
+    "message": "Обновить"
+  },
+  "options_monthly_retry": {
+    "message": "Повторить"
+  },
+  "options_monthly_title": {
+    "message": "Ежемесячные бесплатные ассеты FAB"
+  },
+  "options_monthly_view_all": {
+    "message": "Посмотреть все на FAB"
+  },
+  "options_personal": {
+    "message": "Персональная"
+  },
+  "options_professional": {
+    "message": "Профессиональная"
+  },
+  "options_save": {
+    "message": "Сохранить настройки"
+  },
+  "options_saved": {
+    "message": "✓ Сохранено"
+  },
+  "options_section_fab": {
+    "message": "FAB / Epic Games"
+  },
+  "options_section_general": {
+    "message": "Общие"
+  },
+  "options_section_superhive": {
+    "message": "Superhive (Blender Market)"
+  },
+  "options_section_unity": {
+    "message": "Unity Asset Store"
+  },
+  "options_show_tour": {
+    "message": "Показать тур"
+  },
+  "options_superhive_access": {
+    "message": "Доступ к Superhive"
+  },
+  "options_superhive_access_desc": {
+    "message": "Для добавления в корзину, скрытия уже имеющихся ассетов и бесконечной пагинации нужно разрешение для superhivemarket.com. Нажмите «Предоставить доступ» и подтвердите запрос браузера; настройки сохраняются автоматически."
+  },
+  "options_superhive_delay": {
+    "message": "Задержка между ассетами"
+  },
+  "options_superhive_delay_desc": {
+    "message": "Миллисекунды между POST-запросами корзины (500–10000)"
+  },
+  "options_superhive_enable": {
+    "message": "Включить поддержку Superhive"
+  },
+  "options_superhive_enable_desc": {
+    "message": "Показывать панель на страницах Superhive. Только добавление в корзину — без покупки."
+  },
+  "options_superhive_endless": {
+    "message": "Бесконечная пагинация"
+  },
+  "options_superhive_endless_desc": {
+    "message": "Загрузить все страницы результатов перед массовым добавлением (рекомендуется)"
+  },
+  "options_superhive_free_only": {
+    "message": "Только бесплатные ассеты"
+  },
+  "options_superhive_free_only_desc": {
+    "message": "Считать подходящими для массового добавления только продукты $0 / Бесплатно"
+  },
+  "options_superhive_grant": {
+    "message": "Предоставить доступ"
+  },
+  "options_superhive_hide_non_free": {
+    "message": "Скрывать платные карточки"
+  },
+  "options_superhive_hide_non_free_desc": {
+    "message": "Визуально скрывать платные продукты, когда включено «Только бесплатные»"
+  },
+  "options_superhive_page_budget": {
+    "message": "Бюджет страниц на запуск"
+  },
+  "options_superhive_page_budget_desc": {
+    "message": "Максимальное число страниц для автоматической загрузки перед паузой (1–20)"
+  },
+  "options_superhive_page_delay": {
+    "message": "Задержка между страницами"
+  },
+  "options_superhive_page_delay_desc": {
+    "message": "Миллисекунды между загрузками страниц при бесконечной пагинации (200–10000)"
+  },
+  "options_superhive_rate_limit_streak": {
+    "message": "Предохранитель лимита запросов"
+  },
+  "options_superhive_rate_limit_streak_desc": {
+    "message": "Число подряд идущих ошибок 429/503 до приостановки пагинации (1–10)"
+  },
+  "options_superhive_retries": {
+    "message": "Макс. попыток"
+  },
+  "options_superhive_retries_desc": {
+    "message": "Повторы при ограничении частоты (429/503) или ошибке сервера (0–5)"
+  },
+  "options_superhive_revoke": {
+    "message": "Предоставлено"
+  },
+  "options_superhive_revoke_btn": {
+    "message": "Отозвать"
+  },
+  "options_superhive_revoke_desc": {
+    "message": "Нажмите, чтобы отозвать доступ"
+  },
+  "options_support_message": {
+    "message": "Поддержать развитие проекта"
+  },
+  "options_support_submessage": {
+    "message": "Создано с ❤️ и большим усердием. Ваша поддержка помогает нам продолжать разработку полезных инструментов для всех."
+  },
+  "options_unity_auto_paginate": {
+    "message": "Автопереход по страницам"
+  },
+  "options_unity_auto_paginate_desc": {
+    "message": "Автоматически переходить на следующую страницу после обработки текущей"
+  },
+  "options_unity_delay": {
+    "message": "Задержка между продуктами"
+  },
+  "options_unity_delay_desc": {
+    "message": "Миллисекунды между запросами к API на получение (200–10000)"
+  },
+  "options_unity_page_delay": {
+    "message": "Задержка перехода страниц"
+  },
+  "options_unity_page_delay_desc": {
+    "message": "Время ожидания перед переходом на следующую страницу (3000–60000 мс)"
+  },
+  "options_weekly_copied": {
+    "message": "Скопировано!"
+  },
+  "options_weekly_copy": {
+    "message": "Копировать"
+  },
+  "options_weekly_coupon_label": {
+    "message": "Промокод:"
+  },
+  "options_weekly_get": {
+    "message": "Получить ассет"
+  },
+  "options_weekly_loading": {
+    "message": "Получение бесплатного ассета этой недели..."
+  },
+  "options_weekly_refresh": {
+    "message": "Обновить"
+  },
+  "options_weekly_retry": {
+    "message": "Повторить"
+  },
+  "options_weekly_title": {
+    "message": "Еженедельный бесплатный ассет Unity"
+  },
+  "panel_auto_paginate": {
+    "message": "Автостраницы"
+  },
+  "panel_auto_redeem": {
+    "message": "Автополучение"
+  },
+  "panel_autostart": {
+    "message": "Автостарт"
+  },
+  "panel_claim_history": {
+    "message": "История получения"
+  },
+  "panel_fab_auto_redeem": {
+    "message": "Автополучение FAB"
+  },
+  "panel_free_assets": {
+    "message": "Бесплатные ассеты"
+  },
+  "panel_hide_owned": {
+    "message": "Скрывать приобретенные"
+  },
+  "panel_license_pref": {
+    "message": "Предпочтение лицензии"
+  },
+  "panel_max_retries": {
+    "message": "Макс. попыток"
+  },
+  "panel_page_delay": {
+    "message": "Задержка страниц (мс)"
+  },
+  "panel_product_delay": {
+    "message": "Задержка продуктов (мс)"
+  },
+  "panel_refresh": {
+    "message": "↻ Обновить"
+  },
+  "panel_scanning": {
+    "message": "Поиск бесплатных ассетов..."
+  },
+  "panel_search_placeholder": {
+    "message": "Поиск ассетов..."
+  },
+  "panel_start": {
+    "message": "▶ Старт"
+  },
+  "panel_stop": {
+    "message": "⏹ Стоп"
+  },
+  "panel_superhive_asset_delay": {
+    "message": "Задержка ассета (мс)"
+  },
+  "panel_superhive_auto_redeem": {
+    "message": "Superhive Авто-корзина"
+  },
+  "panel_superhive_cart_loaded": {
+    "message": "Добавить загруженные товары в корзину"
+  },
+  "panel_superhive_endless": {
+    "message": "Бесконечные страницы"
+  },
+  "panel_superhive_free_only": {
+    "message": "Только бесплатно"
+  },
+  "panel_superhive_go_to_cart": {
+    "message": "Открыть корзину Superhive"
+  },
+  "panel_superhive_hide_non_free": {
+    "message": "Скрыть платные"
+  },
+  "panel_superhive_load_more": {
+    "message": "Загрузить ещё страницы"
+  },
+  "panel_superhive_page_budget": {
+    "message": "Бюджет страниц"
+  },
+  "panel_superhive_page_delay": {
+    "message": "Задержка страницы (мс)"
+  },
+  "panel_superhive_start": {
+    "message": "🛒 Добавить бесплатное в корзину"
+  },
+  "panel_tip_drag": {
+    "message": "Совет: потяните в любом месте панели, чтобы переместить ее"
+  },
+  "panel_unity_auto_redeem": {
+    "message": "Автополучение Unity"
+  },
+  "popup_open_fab": {
+    "message": "Открыть FAB"
+  },
+  "popup_open_superhive": {
+    "message": "Открыть Superhive"
+  },
+  "popup_open_unity": {
+    "message": "Открыть Unity"
+  },
+  "popup_options": {
+    "message": "Настройки"
+  },
+  "popup_status_active_fab": {
+    "message": "Активно на FAB"
+  },
+  "popup_status_active_superhive": {
+    "message": "Активен на Superhive"
+  },
+  "popup_status_active_unity": {
+    "message": "Активно на Unity"
+  },
+  "popup_status_checking": {
+    "message": "Проверка..."
+  },
+  "popup_status_error": {
+    "message": "Не удалось проверить вкладку"
+  },
+  "popup_status_no_tab": {
+    "message": "Нет активной вкладки"
+  },
+  "popup_status_unsupported": {
+    "message": "Сайт не поддерживается"
+  },
+  "stats_claimed_title": {
+    "message": "Получено ассетов"
+  },
+  "stats_note": {
+    "message": "Экономия — приблизительная сумма в долларах по фиксированным справочным курсам. Суммы в других валютах указаны как есть."
+  },
+  "stats_saved_title": {
+    "message": "Сэкономлено"
+  },
+  "stats_savings_by_currency": {
+    "message": "Экономия по валютам:"
+  },
+  "stats_title": {
+    "message": "Статистика за всё время"
+  },
+  "subnav_claims": {
+    "message": "Мои ассеты"
+  },
+  "subnav_library": {
+    "message": "Индекс библиотеки"
+  },
+  "subnav_monthly": {
+    "message": "Бесплатные раздачи"
+  },
+  "subnav_settings": {
+    "message": "Настройки"
+  },
+  "subnav_weekly": {
+    "message": "Еженедельный бесплатный ассет"
+  },
+  "superhive_status_budget_reached": {
+    "message": "Загружено страниц: $1 ($2 товаров) · нажмите 'Загрузить ещё'"
+  },
+  "superhive_status_cart_gate": {
+    "message": "Пагинация приостановлена ($1 товаров загружено) — нажмите Старт снова"
+  },
+  "superhive_status_carting": {
+    "message": "Добавление в корзину $1/$2 · ✓$3 ✕$4"
+  },
+  "superhive_status_circuit_breaker": {
+    "message": "Сработал предохранитель ограничения частоты ($1 ошибок 429 подряд) · пауза"
+  },
+  "superhive_status_loading_page": {
+    "message": "Загрузка страницы $1..."
+  },
+  "superhive_status_not_signed_in": {
+    "message": "Вы не вошли в Superhive, пожалуйста, войдите и попробуйте снова."
+  },
+  "superhive_status_page_failed": {
+    "message": "Ошибка загрузки страницы: $1"
+  },
+  "superhive_status_pages_done": {
+    "message": "Все страницы загружены · $1 продуктов"
+  },
+  "superhive_status_rate_limited": {
+    "message": "Ограничение · ожидание $1с"
+  },
+  "superhive_status_stopped_past_free": {
+    "message": "Остановлено на первом платном товаре · найдено бесплатных товаров: $1"
+  },
+  "superhive_status_unsorted_notice": {
+    "message": "Список не отсортирован по возрастанию цены — загрузка до $1 страниц"
+  },
+  "superhive_status_waiting_pages": {
+    "message": "Ожидание всех страниц перед добавлением в корзину..."
+  },
+  "tabs_fab": {
+    "message": "Fab"
+  },
+  "tabs_general": {
+    "message": "Основные"
+  },
+  "tabs_superhive": {
+    "message": "SuperHive"
+  },
+  "tabs_unity": {
+    "message": "Unity"
+  },
+  "weekly_not_found": {
+    "message": "Не удалось найти раздел бесплатных ассетов на странице."
+  },
+  "zone_no_results": {
+    "message": "Ничего не найдено по запросу «$1»"
+  }
+}

@@ -1,0 +1,656 @@
+{
+  "accounts_fab": {
+    "message": "FAB"
+  },
+  "accounts_none": {
+    "message": "Not detected yet"
+  },
+  "accounts_note": {
+    "message": "Claims go to whichever account the browser is currently signed into. Account detection updates automatically."
+  },
+  "accounts_superhive": {
+    "message": "Superhive"
+  },
+  "accounts_title": {
+    "message": "Accounts"
+  },
+  "accounts_unity": {
+    "message": "Unity"
+  },
+  "assets_none_found": {
+    "message": "No free assets found on this page."
+  },
+  "assets_unknown": {
+    "message": "Unknown Asset"
+  },
+  "badge_title_both": {
+    "message": "$1 unclaimed FAB free asset(s), 1 new Unity weekly asset"
+  },
+  "badge_title_fab": {
+    "message": "$1 unclaimed FAB free asset(s)"
+  },
+  "badge_title_unity": {
+    "message": "1 new Unity weekly asset"
+  },
+  "controller_assets_found": {
+    "message": "$1 free asset(s) found"
+  },
+  "controller_claiming_n": {
+    "message": "Claiming $1/$2..."
+  },
+  "controller_done": {
+    "message": "Done"
+  },
+  "controller_done_summary": {
+    "message": "Done: $1"
+  },
+  "controller_error": {
+    "message": "Error — check console"
+  },
+  "controller_no_assets_page": {
+    "message": "No free assets on this page"
+  },
+  "controller_scanning": {
+    "message": "Scanning..."
+  },
+  "controller_stopped": {
+    "message": "Stopped"
+  },
+  "controller_stopping": {
+    "message": "Stopping..."
+  },
+  "controller_summary": {
+    "message": "$1 claimed, $2 skipped, $3 failed out of $4"
+  },
+  "controller_summary_simple": {
+    "message": "Done: $1 claimed, $2 failed"
+  },
+  "controller_superhive_summary": {
+    "message": "Added $1 to cart · $2 skipped · $3 failed of $4"
+  },
+  "controller_waiting_page": {
+    "message": "Waiting for next page..."
+  },
+  "error_communication": {
+    "message": "Extension communication error."
+  },
+  "error_fetch_monthly": {
+    "message": "Failed to fetch monthly free assets."
+  },
+  "error_fetch_weekly": {
+    "message": "Failed to fetch weekly asset."
+  },
+  "error_http": {
+    "message": "HTTP $1"
+  },
+  "error_network": {
+    "message": "Network error"
+  },
+  "error_no_response": {
+    "message": "No response from background."
+  },
+  "error_no_url": {
+    "message": "No URL provided"
+  },
+  "island_stats_line": {
+    "message": "Claimed: $1 · Saved ≈ $2"
+  },
+  "manifest_description": {
+    "message": "Claims free FAB and Unity Asset Store assets on the account you are signed in to. Not affiliated with Epic Games or Unity."
+  },
+  "manifest_name": {
+    "message": "Fab and Unity Assets"
+  },
+  "monthly_asset_count": {
+    "message": "$1 asset"
+  },
+  "monthly_assets_count": {
+    "message": "$1 assets"
+  },
+  "monthly_claim_free": {
+    "message": "Claim Free"
+  },
+  "monthly_claimed": {
+    "message": "Claimed"
+  },
+  "monthly_claiming": {
+    "message": "Claiming..."
+  },
+  "monthly_days_left": {
+    "message": "$1d left"
+  },
+  "monthly_default_title": {
+    "message": "FAB Limited-Time Free"
+  },
+  "monthly_expired": {
+    "message": "Expired"
+  },
+  "monthly_hours_left": {
+    "message": "$1h left"
+  },
+  "monthly_no_assets": {
+    "message": "No limited-time free assets found."
+  },
+  "monthly_saved_library": {
+    "message": "Saved in My Library"
+  },
+  "notif_claimed_message": {
+    "message": "$1 added to your library!"
+  },
+  "notif_claimed_title": {
+    "message": "FAB Asset Claimed"
+  },
+  "notif_complete_title": {
+    "message": "$1 Auto Redeem Complete"
+  },
+  "notif_error_default": {
+    "message": "An error occurred during processing."
+  },
+  "notif_error_title": {
+    "message": "$1 Auto Redeem Error"
+  },
+  "notif_monthly_message": {
+    "message": "$1 — $2 free asset(s) this month!"
+  },
+  "notif_monthly_title": {
+    "message": "FAB Free Assets Available"
+  },
+  "onboarding_get_started": {
+    "message": "Get Started"
+  },
+  "onboarding_next": {
+    "message": "Next"
+  },
+  "onboarding_opensource_note": {
+    "message": "This extension is completely open source."
+  },
+  "onboarding_skip": {
+    "message": "Skip"
+  },
+  "onboarding_step1_body": {
+    "message": "Automatically claim <strong>free game assets</strong> from FAB (Epic Games) and Unity Asset Store. Set it up once, and let the extension do the work."
+  },
+  "onboarding_step1_chip": {
+    "message": "Works on FAB & Unity Asset Store"
+  },
+  "onboarding_step2_body": {
+    "message": "Every month, FAB offers <strong>limited-time free assets</strong>. The extension detects and can auto-claim them for you — up to 3 times per month."
+  },
+  "onboarding_step2_chip": {
+    "message": "Auto-claim runs every 6 hours"
+  },
+  "onboarding_step2_headline": {
+    "message": "FAB Monthly\nFree Assets"
+  },
+  "onboarding_step3_body": {
+    "message": "Each week, Unity gives away a <strong>free premium asset</strong> with a coupon code. The extension fetches it automatically so you never miss one."
+  },
+  "onboarding_step3_chip": {
+    "message": "Coupon code copied with one click"
+  },
+  "onboarding_step3_headline": {
+    "message": "Unity Weekly\nFree Asset"
+  },
+  "onboarding_step4_body": {
+    "message": "Keep a <strong>searchable history</strong> of every asset you've claimed. Filter by FAB or Unity, export to JSON, and never lose track."
+  },
+  "onboarding_step4_chip": {
+    "message": "Up to 500 records saved locally"
+  },
+  "onboarding_step4_headline": {
+    "message": "Track Every\nClaim"
+  },
+  "onboarding_step_label": {
+    "message": "Step $1 of $2"
+  },
+  "onboarding_welcome_headline": {
+    "message": "Welcome to<br>Fab and Unity Assets"
+  },
+  "options_autostart": {
+    "message": "Auto-Start"
+  },
+  "options_autostart_desc": {
+    "message": "Automatically start claiming when visiting supported sites"
+  },
+  "options_claim_history": {
+    "message": "Claim History"
+  },
+  "options_claim_history_desc": {
+    "message": "Track claimed assets with searchable history, counters, and direct links"
+  },
+  "options_default_license": {
+    "message": "Default License"
+  },
+  "options_default_license_desc": {
+    "message": "Preferred license type when claiming free assets"
+  },
+  "options_fab_auto_claim": {
+    "message": "Auto-Claim Monthly Free"
+  },
+  "options_fab_auto_claim_desc": {
+    "message": "Automatically claim FAB limited-time free assets when detected (3x per month)"
+  },
+  "options_feature_tour": {
+    "message": "Feature Tour"
+  },
+  "options_feature_tour_desc": {
+    "message": "Replay the welcome tour to learn about all features"
+  },
+  "options_footer": {
+    "message": "Fab and Unity Assets"
+  },
+  "options_hide_owned": {
+    "message": "Hide Owned Assets"
+  },
+  "options_hide_owned_desc": {
+    "message": "Automatically hide assets already saved in your library while browsing"
+  },
+  "options_history_clear": {
+    "message": "Clear All"
+  },
+  "options_history_empty": {
+    "message": "No claimed assets yet. Start claiming to build your history."
+  },
+  "options_history_export": {
+    "message": "Export"
+  },
+  "options_history_fab": {
+    "message": "FAB"
+  },
+  "options_history_loading": {
+    "message": "Loading history..."
+  },
+  "options_history_search": {
+    "message": "Search claimed assets..."
+  },
+  "options_history_superhive": {
+    "message": "Superhive"
+  },
+  "options_history_title": {
+    "message": "Claim History"
+  },
+  "options_history_unity": {
+    "message": "Unity"
+  },
+  "options_language": {
+    "message": "Language"
+  },
+  "options_language_auto": {
+    "message": "Default (Browser)"
+  },
+  "options_language_desc": {
+    "message": "Change the display language of the extension"
+  },
+  "options_max_retries": {
+    "message": "Max Retries"
+  },
+  "options_max_retries_desc": {
+    "message": "Number of retry attempts on failure (0–5)"
+  },
+  "options_monthly_loading": {
+    "message": "Fetching this month's free assets..."
+  },
+  "options_monthly_refresh": {
+    "message": "Refresh"
+  },
+  "options_monthly_retry": {
+    "message": "Retry"
+  },
+  "options_monthly_title": {
+    "message": "FAB Monthly Free Assets"
+  },
+  "options_monthly_view_all": {
+    "message": "View All on FAB"
+  },
+  "options_personal": {
+    "message": "Personal"
+  },
+  "options_professional": {
+    "message": "Professional"
+  },
+  "options_save": {
+    "message": "Save Settings"
+  },
+  "options_saved": {
+    "message": "✓ Saved"
+  },
+  "options_section_fab": {
+    "message": "FAB / Epic Games"
+  },
+  "options_section_general": {
+    "message": "General"
+  },
+  "options_section_superhive": {
+    "message": "Superhive (Blender Market)"
+  },
+  "options_section_unity": {
+    "message": "Unity Asset Store"
+  },
+  "options_show_tour": {
+    "message": "Show Tour"
+  },
+  "options_superhive_access": {
+    "message": "Enable Superhive Access"
+  },
+  "options_superhive_access_desc": {
+    "message": "Grant read/write access to superhivemarket.com to enable in-page bulk add-to-cart. No purchase, no checkout. The extension is not disabled for other users."
+  },
+  "options_superhive_delay": {
+    "message": "Delay Between Assets"
+  },
+  "options_superhive_delay_desc": {
+    "message": "Milliseconds between each add-to-cart POST (500–10000)"
+  },
+  "options_superhive_enable": {
+    "message": "Enable Superhive Support"
+  },
+  "options_superhive_enable_desc": {
+    "message": "Show the in-page panel on Superhive listings. Add-to-cart only — no purchase."
+  },
+  "options_superhive_endless": {
+    "message": "Endless Pagination"
+  },
+  "options_superhive_endless_desc": {
+    "message": "Load every result page before bulk adding (recommended)"
+  },
+  "options_superhive_free_only": {
+    "message": "Free Assets Only"
+  },
+  "options_superhive_free_only_desc": {
+    "message": "Only treat $0 / Free products as eligible for bulk add-to-cart"
+  },
+  "options_superhive_grant": {
+    "message": "Grant Access"
+  },
+  "options_superhive_hide_non_free": {
+    "message": "Hide Non-Free Cards"
+  },
+  "options_superhive_hide_non_free_desc": {
+    "message": "Visually hide paid products on the listing when Free-Only is on"
+  },
+  "options_superhive_page_budget": {
+    "message": "Page Budget Per Burst"
+  },
+  "options_superhive_page_budget_desc": {
+    "message": "Maximum pages to load automatically before pausing (1–20)"
+  },
+  "options_superhive_page_delay": {
+    "message": "Delay Between Pages"
+  },
+  "options_superhive_page_delay_desc": {
+    "message": "Milliseconds between page fetches during endless pagination (200–10000)"
+  },
+  "options_superhive_rate_limit_streak": {
+    "message": "Rate Limit Circuit Breaker"
+  },
+  "options_superhive_rate_limit_streak_desc": {
+    "message": "Consecutive 429/503 errors before pausing pagination (1–10)"
+  },
+  "options_superhive_retries": {
+    "message": "Max Retries"
+  },
+  "options_superhive_retries_desc": {
+    "message": "Retry attempts on rate limit (429/503) or server error (0–5)"
+  },
+  "options_superhive_revoke": {
+    "message": "Revoke Superhive Access"
+  },
+  "options_superhive_revoke_btn": {
+    "message": "Revoke"
+  },
+  "options_superhive_revoke_desc": {
+    "message": "Remove Superhive site access. The content script stops running on superhivemarket.com."
+  },
+  "options_support_message": {
+    "message": "Support education & future development"
+  },
+  "options_support_submessage": {
+    "message": "Created with ❤️ and countless hours of dedication. Your support helps us continue building amazing tools for everyone."
+  },
+  "options_unity_auto_paginate": {
+    "message": "Auto-Paginate"
+  },
+  "options_unity_auto_paginate_desc": {
+    "message": "Automatically navigate to next page after processing"
+  },
+  "options_unity_delay": {
+    "message": "Delay Between Products"
+  },
+  "options_unity_delay_desc": {
+    "message": "Milliseconds between each API claim (200–10000)"
+  },
+  "options_unity_page_delay": {
+    "message": "Page Navigation Delay"
+  },
+  "options_unity_page_delay_desc": {
+    "message": "Wait time before moving to next page (3000–60000 ms)"
+  },
+  "options_weekly_copied": {
+    "message": "Copied!"
+  },
+  "options_weekly_copy": {
+    "message": "Copy"
+  },
+  "options_weekly_coupon_label": {
+    "message": "Coupon Code:"
+  },
+  "options_weekly_get": {
+    "message": "Get Free Asset"
+  },
+  "options_weekly_loading": {
+    "message": "Fetching this week's free asset..."
+  },
+  "options_weekly_refresh": {
+    "message": "Refresh"
+  },
+  "options_weekly_retry": {
+    "message": "Retry"
+  },
+  "options_weekly_title": {
+    "message": "Unity Weekly Free Asset"
+  },
+  "panel_auto_paginate": {
+    "message": "Auto-Paginate"
+  },
+  "panel_auto_redeem": {
+    "message": "Auto Redeem"
+  },
+  "panel_autostart": {
+    "message": "Auto-Start"
+  },
+  "panel_claim_history": {
+    "message": "Claim History"
+  },
+  "panel_fab_auto_redeem": {
+    "message": "FAB Auto Redeem"
+  },
+  "panel_free_assets": {
+    "message": "Free Assets"
+  },
+  "panel_hide_owned": {
+    "message": "Hide Owned"
+  },
+  "panel_license_pref": {
+    "message": "License Preference"
+  },
+  "panel_max_retries": {
+    "message": "Max Retries"
+  },
+  "panel_page_delay": {
+    "message": "Page Delay (ms)"
+  },
+  "panel_product_delay": {
+    "message": "Product Delay (ms)"
+  },
+  "panel_refresh": {
+    "message": "↻ Refresh"
+  },
+  "panel_scanning": {
+    "message": "Scanning for free assets..."
+  },
+  "panel_search_placeholder": {
+    "message": "Search assets..."
+  },
+  "panel_start": {
+    "message": "▶ Start"
+  },
+  "panel_stop": {
+    "message": "⏹ Stop"
+  },
+  "panel_superhive_asset_delay": {
+    "message": "Asset Delay (ms)"
+  },
+  "panel_superhive_auto_redeem": {
+    "message": "Superhive Auto Add"
+  },
+  "panel_superhive_cart_loaded": {
+    "message": "Cart Loaded Products"
+  },
+  "panel_superhive_endless": {
+    "message": "Endless Pages"
+  },
+  "panel_superhive_free_only": {
+    "message": "Free Only"
+  },
+  "panel_superhive_go_to_cart": {
+    "message": "🛒 Go to cart"
+  },
+  "panel_superhive_hide_non_free": {
+    "message": "Hide Paid"
+  },
+  "panel_superhive_load_more": {
+    "message": "Load More Pages"
+  },
+  "panel_superhive_page_budget": {
+    "message": "Page Budget"
+  },
+  "panel_superhive_page_delay": {
+    "message": "Page Delay (ms)"
+  },
+  "panel_superhive_start": {
+    "message": "🛒 Add free to cart"
+  },
+  "panel_tip_drag": {
+    "message": "Tip: Drag anywhere on this panel to move it"
+  },
+  "panel_unity_auto_redeem": {
+    "message": "Unity Auto Redeem"
+  },
+  "popup_open_fab": {
+    "message": "Open FAB"
+  },
+  "popup_open_superhive": {
+    "message": "Open Superhive"
+  },
+  "popup_open_unity": {
+    "message": "Open Unity"
+  },
+  "popup_options": {
+    "message": "Options"
+  },
+  "popup_status_active_fab": {
+    "message": "Active on FAB"
+  },
+  "popup_status_active_superhive": {
+    "message": "Active on Superhive"
+  },
+  "popup_status_active_unity": {
+    "message": "Active on Unity"
+  },
+  "popup_status_checking": {
+    "message": "Checking..."
+  },
+  "popup_status_error": {
+    "message": "Could not check tab"
+  },
+  "popup_status_no_tab": {
+    "message": "No active tab"
+  },
+  "popup_status_unsupported": {
+    "message": "Not on a supported site"
+  },
+  "stats_claimed_title": {
+    "message": "Assets claimed"
+  },
+  "stats_note": {
+    "message": "Savings are approximate USD values at fixed reference rates. Amounts in other currencies are listed as-is."
+  },
+  "stats_saved_title": {
+    "message": "Saved"
+  },
+  "stats_savings_by_currency": {
+    "message": "Savings by currency:"
+  },
+  "stats_title": {
+    "message": "Lifetime Stats"
+  },
+  "subnav_claims": {
+    "message": "My claims"
+  },
+  "subnav_library": {
+    "message": "Library index"
+  },
+  "subnav_monthly": {
+    "message": "Free giveaways"
+  },
+  "subnav_settings": {
+    "message": "Settings"
+  },
+  "subnav_weekly": {
+    "message": "Weekly free asset"
+  },
+  "superhive_status_budget_reached": {
+    "message": "Loaded $1 pages ($2 products) · click Load More to continue"
+  },
+  "superhive_status_cart_gate": {
+    "message": "Paging paused ($1 products loaded) — click Start again to proceed with loaded items"
+  },
+  "superhive_status_carting": {
+    "message": "Carting $1/$2 · ✓$3 ⊘$4 ✕$5"
+  },
+  "superhive_status_circuit_breaker": {
+    "message": "Rate limit circuit breaker triggered ($1 consecutive 429s) · paused"
+  },
+  "superhive_status_loading_page": {
+    "message": "Loading page $1..."
+  },
+  "superhive_status_not_signed_in": {
+    "message": "Not signed in to Superhive, please log in and retry."
+  },
+  "superhive_status_page_failed": {
+    "message": "Page load failed: $1"
+  },
+  "superhive_status_pages_done": {
+    "message": "All pages loaded · $1 products"
+  },
+  "superhive_status_rate_limited": {
+    "message": "Rate limited · waiting $1s"
+  },
+  "superhive_status_stopped_past_free": {
+    "message": "Stopped at first paid product · $1 free products found"
+  },
+  "superhive_status_unsorted_notice": {
+    "message": "Listing is not sorted by price ascending — loading up to $1 budgeted page(s)"
+  },
+  "superhive_status_waiting_pages": {
+    "message": "Waiting for all pages before carting..."
+  },
+  "tabs_fab": {
+    "message": "Fab"
+  },
+  "tabs_general": {
+    "message": "General"
+  },
+  "tabs_superhive": {
+    "message": "SuperHive"
+  },
+  "tabs_unity": {
+    "message": "Unity"
+  },
+  "weekly_not_found": {
+    "message": "Could not find free asset section on page."
+  },
+  "zone_no_results": {
+    "message": "Nothing found for \"$1\""
+  }
+}

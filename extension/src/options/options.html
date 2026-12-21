@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fab and Unity Assets — Options</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body data-zone="general">
+    <!-- Welcome tour overlay (iframe isolates the tour page) -->
+    <div id="onboarding-overlay" role="dialog" aria-modal="true"
+      aria-label="Welcome tour">
+      <iframe id="onboarding-frame" src="../onboarding/onboarding.html"
+        title="Welcome tour"></iframe>
+    </div>
+
+    <!-- Sticky app bar: brand mark + zone switcher + version -->
+    <header class="app-bar">
+      <div class="app-bar-inner">
+        <div class="options-logo">
+          <img src="../../icons/icon-128.png" alt="" class="logo-img">
+          <h1 data-i18n="manifest_name">Fab and Unity Assets</h1>
+        </div>
+        <nav class="zone-tabs" role="tablist" aria-label="Extension sections">
+          <button type="button" class="zone-tab" role="tab" id="tab-general"
+            data-zone="general" aria-controls="panel-general"
+            data-i18n="tabs_general">General</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-fab"
+            data-zone="fab" aria-controls="panel-fab" aria-selected="false"
+            tabindex="-1" data-i18n="tabs_fab">Fab</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-unity"
+            data-zone="unity" aria-controls="panel-unity" aria-selected="false"
+            tabindex="-1" data-i18n="tabs_unity">Unity</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-superhive"
+            data-zone="superhive" aria-controls="panel-superhive"
+            aria-selected="false" tabindex="-1"
+            data-i18n="tabs_superhive">SuperHive</button>
+        </nav>
+        <span class="options-version" id="app-version"></span>
+      </div>
+    </header>
+
+    <main class="options-container">
+      <!-- ===================== General zone ===================== -->
+      <section class="zone-panel" data-panel="general" id="panel-general"
+        role="tabpanel" aria-labelledby="tab-general">
+
+        <div class="stats-card" id="stats-card">
+          <div class="stats-heading" data-i18n="stats_title">Lifetime
+            Stats</div>
+          <div class="stats-tiles">
+            <div class="stats-tile">
+              <span class="stats-tile-value" id="stats-total-count">0</span>
+              <span class="stats-tile-label"
+                data-i18n="stats_claimed_title">Assets claimed</span>
+            </div>
+            <div class="stats-tile">
+              <span class="stats-tile-value stats-tile-value--saved"
+                id="stats-total-savings">≈ $0</span>
+              <span class="stats-tile-label"
+                data-i18n="stats_saved_title">Saved</span>
+            </div>
+          </div>
+          <div class="stats-sites">
+            <div class="stats-site">
+              <span class="stats-site-name"
+                data-i18n="options_history_fab">FAB</span>
+              <span class="stats-site-count" id="stats-count-fab">0</span>
+            </div>
+            <div class="stats-site">
+              <span class="stats-site-name"
+                data-i18n="options_history_unity">Unity</span>
+              <span class="stats-site-count" id="stats-count-unity">0</span>
+            </div>
+            <div class="stats-site">
+              <span class="stats-site-name"
+                data-i18n="options_history_superhive">Superhive</span>
+              <span class="stats-site-count"
+                id="stats-count-superhive">0</span>
+            </div>
+          </div>
+          <div class="stats-savings-lines">
+            <span class="stats-savings-lines-label"
+              data-i18n="stats_savings_by_currency">Savings by
+              currency:</span>
+            <div id="stats-savings-lines">
+              <div class="stats-savings-line">—</div>
+            </div>
+          </div>
+          <p class="stats-note" data-i18n="stats_note">Savings are
+            approximate USD values at fixed reference rates. Amounts in
+            other currencies are listed as-is.</p>
+        </div>
+
+        <div class="accounts-card" id="accounts-card">
+          <div class="accounts-heading"
+            data-i18n="accounts_title">Accounts</div>
+          <div class="accounts-row">
+            <span class="accounts-site"
+              data-i18n="accounts_fab">FAB</span>
+            <span class="accounts-name" id="accounts-name-fab">—</span>
+          </div>
+          <div class="accounts-row">
+            <span class="accounts-site"
+              data-i18n="accounts_unity">Unity</span>
+            <span class="accounts-name" id="accounts-name-unity">—</span>
+          </div>
+          <div class="accounts-row">
+            <span class="accounts-site"
+              data-i18n="accounts_superhive">Superhive</span>
+            <span class="accounts-name"
+              id="accounts-name-superhive">—</span>
+          </div>
+          <p class="accounts-note" data-i18n="accounts_note">Claims go to
+            whichever account the browser is currently signed into.
+            Account detection updates automatically.</p>
+        </div>
+
+        <section class="options-section">
+          <h2 class="section-title"
+            data-i18n="options_section_general">General</h2>
+
+          <div class="option-row">
+            <div class="option-info">
+              <label class="option-label"
+                data-i18n="options_autostart">Auto-Start</label>
+              <span class="option-desc"
+                data-i18n="options_autostart_desc">Automatically start claiming
+                when visiting supported sites</span>
+            </div>
+            <div class="option-control">
+              <label class="toggle">
+                <input type="checkbox" id="opt-autostart">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="option-info">
+              <label class="option-label" for="opt-retries"
+                data-i18n="options_max_retries">Max Retries</label>
+              <span class="option-desc"
+                data-i18n="options_max_retries_desc">Number of retry attempts on
+                failure (0–5)</span>
+            </div>
+            <div class="option-control">
+              <input type="number" id="opt-retries" class="option-input" min="0"
+                max="5" step="1" value="2">
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="option-info">
+              <label class="option-label"
+                data-i18n="options_claim_history">Claim History</label>
+              <span class="option-desc"
+                data-i18n="options_claim_history_desc">Track claimed assets with
+                searchable history, counters, and direct links</span>
+            </div>
+            <div class="option-control">
+              <label class="toggle">
+                <input type="checkbox" id="opt-claim-history" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="option-info">
+              <label class="option-label" data-i18n="options_feature_tour">Feature
+                Tour</label>
+              <span class="option-desc"
+                data-i18n="options_feature_tour_desc">Replay the welcome tour to
+                learn about all features</span>
+            </div>
+            <div class="option-control">
+              <button class="btn-save btn-compact" id="show-onboarding-btn"
+                data-i18n="options_show_tour">Show Tour</button>
+            </div>
+          </div>
+
+          <div class="option-row">
+            <div class="option-info">
+              <label class="option-label" for="opt-language"
+                data-i18n="options_language">Language</label>
+              <span class="option-desc" data-i18n="options_language_desc">Change
+                the display language of the extension</span>
+            </div>
+            <div class="option-control">
+              <select id="opt-language" class="option-select">
+                <option value="auto" data-i18n="options_language_auto">Default
+                  (Browser)</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="it">Italiano</option>
+                <option value="ru">Русский</option>
+                <option value="tr">Türkçe</option>
+                <option value="zh_CN">简体中文</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Support Section -->
+        <section class="support-section">
+          <p class="support-message" data-i18n="options_support_message">Support
+            education &amp; future development</p>
+          <p class="support-submessage"
+            data-i18n="options_support_submessage">Created with ❤️ and countless
+            hours of dedication. Your support helps us continue building amazing
+            tools for everyone.</p>
+        </section>
+      </section>
+
+      <!-- ===================== Fab zone ===================== -->
+      <section class="zone-panel" data-panel="fab" id="panel-fab" hidden
+        role="tabpanel" aria-labelledby="tab-fab">
+        <nav class="subnav" role="tablist" aria-label="Fab sections">
+          <button type="button" class="subnav-tab" role="tab"
+            id="fab-sub-settings" data-sub="settings"
+            aria-controls="fab-view-settings" data-i18n="subnav_settings">Settings</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="fab-sub-monthly" data-sub="monthly"
+            aria-controls="fab-view-monthly" aria-selected="false" tabindex="-1"
+            data-i18n="subnav_monthly">Free giveaways</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="fab-sub-claims" data-sub="claims"
+            aria-controls="fab-view-claims" aria-selected="false" tabindex="-1"
+            data-i18n="subnav_claims">My claims</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="fab-sub-library" data-sub="library"
+            aria-controls="fab-view-library" aria-selected="false" tabindex="-1"
+            data-i18n="subnav_library">Library index</button>
+        </nav>
+
+        <div class="zone-view" data-view="settings" id="fab-view-settings"
+          role="region" aria-labelledby="fab-sub-settings">
+          <section class="options-section">
+            <h2 class="section-title" data-i18n="options_section_fab">FAB / Epic
+              Games</h2>
+
+            <div class="option-row">
+              <div class="option-info">
+                <label class="option-label"
+                  data-i18n="options_default_license">Default License</label>
+                <span class="option-desc"
+                  data-i18n="options_default_license_desc">Preferred license type
+                  when claiming free assets</span>
+              </div>
+              <div class="option-control">
+                <label class="radio-option">
+                  <input type="radio" name="license" value="personal"> <span
+                    data-i18n="options_personal">Personal</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="license" value="professional" checked>
+                  <span data-i18n="options_professional">Professional</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <label class="option-label" data-i18n="options_hide_owned">Hide
+                  Owned Assets</label>
+                <span class="option-desc"
+                  data-i18n="options_hide_owned_desc">Automatically hide assets
+                  already saved in your library while browsing</span>
+              </div>
+              <div class="option-control">
+                <label class="toggle">
+                  <input type="checkbox" id="opt-hide-owned" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <label class="option-label"
+                  data-i18n="options_fab_auto_claim">Auto-Claim Monthly Free</label>
+                <span class="option-desc"
+                  data-i18n="options_fab_auto_claim_desc">Automatically claim FAB
+                  limited-time free assets when detected (3x per month)</span>
+              </div>
+              <div class="option-control">
+                <label class="toggle">
+                  <input type="checkbox" id="opt-fab-auto-claim">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="monthly" id="fab-view-monthly"
+          role="region" aria-labelledby="fab-sub-monthly" hidden>
+          <!-- FAB Monthly Free Assets -->
+          <section class="options-section monthly-free-section"
+            id="monthly-free-section">
+            <h2 class="section-title" data-i18n="options_monthly_title">FAB Monthly
+              Free Assets</h2>
+            <div class="monthly-free-card" id="monthly-free-card">
+              <div class="monthly-free-loading" id="monthly-free-loading">
+                <div class="monthly-free-spinner"></div>
+                <span data-i18n="options_monthly_loading">Fetching this month's free
+                  assets...</span>
+              </div>
+              <div class="monthly-free-content" id="monthly-free-content"
+                style="display:none;">
+                <div class="monthly-free-header">
+                  <h3 class="monthly-free-title" id="monthly-free-title"></h3>
+                  <span class="monthly-free-badge" id="monthly-free-badge"></span>
+                </div>
+                <div class="monthly-free-grid" id="monthly-free-grid"></div>
+              </div>
+              <div class="monthly-free-error" id="monthly-free-error"
+                style="display:none;">
+                <span id="monthly-free-error-msg"></span>
+                <button class="monthly-free-btn secondary" id="monthly-free-retry"
+                  data-i18n="options_monthly_retry">Retry</button>
+              </div>
+              <div class="monthly-free-actions">
+                <a class="monthly-free-btn primary"
+                  href="https://www.fab.com/limited-time-free" target="_blank"
+                  rel="noopener" data-i18n="options_monthly_view_all">View All on
+                  FAB</a>
+                <button class="monthly-free-btn secondary" id="monthly-free-refresh"
+                  data-i18n-title="options_monthly_refresh"
+                  data-i18n="options_monthly_refresh">Refresh</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="claims" id="fab-view-claims"
+          role="region" aria-labelledby="fab-sub-claims" hidden>
+          <section class="claim-history-section">
+            <div class="claim-history-header">
+              <h2 class="claim-history-title"
+                data-i18n="options_history_title">Claim History</h2>
+              <div class="claim-history-actions">
+                <span class="claim-history-count" id="ch-count-fab"
+                  aria-live="polite">0</span>
+                <button class="claim-history-btn" id="ch-export-fab"
+                  data-i18n-title="options_history_export"
+                  data-i18n="options_history_export">Export</button>
+                <button class="claim-history-btn danger" id="ch-clear-fab"
+                  data-i18n-title="options_history_clear"
+                  data-i18n="options_history_clear">Clear All</button>
+              </div>
+            </div>
+
+            <div class="claim-history-search">
+              <span class="claim-history-search-icon" aria-hidden="true">🔍</span>
+              <input type="text" data-i18n-placeholder="options_history_search"
+                placeholder="Search claimed assets..." id="ch-search-fab"
+                aria-label="Search claimed assets">
+            </div>
+
+            <div class="claim-history-list" id="ch-list-fab">
+              <div class="claim-history-empty"
+                data-i18n="options_history_loading">Loading history...</div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="library" id="fab-view-library"
+          role="region" aria-labelledby="fab-sub-library" hidden>
+          <!-- Mount point for the FAB library panel (library-panel.js) -->
+          <div id="claim-history-section" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===================== Unity zone ===================== -->
+      <section class="zone-panel" data-panel="unity" id="panel-unity" hidden
+        role="tabpanel" aria-labelledby="tab-unity">
+        <nav class="subnav" role="tablist" aria-label="Unity sections">
+          <button type="button" class="subnav-tab" role="tab"
+            id="unity-sub-settings" data-sub="settings"
+            aria-controls="unity-view-settings" data-i18n="subnav_settings">Settings</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="unity-sub-weekly" data-sub="weekly"
+            aria-controls="unity-view-weekly" aria-selected="false" tabindex="-1"
+            data-i18n="subnav_weekly">Weekly free asset</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="unity-sub-claims" data-sub="claims"
+            aria-controls="unity-view-claims" aria-selected="false" tabindex="-1"
+            data-i18n="subnav_claims">My claims</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="unity-sub-library" data-sub="library"
+            aria-controls="unity-view-library" aria-selected="false" tabindex="-1"
+            data-i18n="subnav_library">Library index</button>
+        </nav>
+
+        <div class="zone-view" data-view="settings" id="unity-view-settings"
+          role="region" aria-labelledby="unity-sub-settings">
+          <section class="options-section">
+            <h2 class="section-title" data-i18n="options_section_unity">Unity Asset
+              Store</h2>
+
+            <div class="option-row">
+              <div class="option-info">
+                <label class="option-label" for="opt-unity-delay"
+                  data-i18n="options_unity_delay">Delay Between Products</label>
+                <span class="option-desc"
+                  data-i18n="options_unity_delay_desc">Milliseconds between each API
+                  claim (200–10000)</span>
+              </div>
+              <div class="option-control">
+                <input type="number" id="opt-unity-delay" class="option-input"
+                  min="200" max="10000" step="100" value="500">
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <label class="option-label"
+                  data-i18n="options_unity_auto_paginate">Auto-Paginate</label>
+                <span class="option-desc"
+                  data-i18n="options_unity_auto_paginate_desc">Automatically
+                  navigate to next page after processing</span>
+              </div>
+              <div class="option-control">
+                <label class="toggle">
+                  <input type="checkbox" id="opt-unity-auto-paginate" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="option-row">
+              <div class="option-info">
+                <label class="option-label" for="opt-unity-page-delay"
+                  data-i18n="options_unity_page_delay">Page Navigation Delay</label>
+                <span class="option-desc"
+                  data-i18n="options_unity_page_delay_desc">Wait time before moving
+                  to next page (3000–60000 ms)</span>
+              </div>
+              <div class="option-control">
+                <input type="number" id="opt-unity-page-delay" class="option-input"
+                  min="3000" max="60000" step="1000" value="10000">
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="weekly" id="unity-view-weekly"
+          role="region" aria-labelledby="unity-sub-weekly" hidden>
+          <!-- Unity Weekly Free Asset -->
+          <section class="options-section weekly-asset-section"
+            id="weekly-asset-section">
+            <h2 class="section-title" data-i18n="options_weekly_title">Unity Weekly
+              Free Asset</h2>
+            <div class="weekly-asset-card" id="weekly-asset-card">
+              <div class="weekly-asset-loading" id="weekly-asset-loading">
+                <div class="weekly-asset-spinner"></div>
+                <span data-i18n="options_weekly_loading">Fetching this week's free
+                  asset...</span>
+              </div>
+              <div class="weekly-asset-content" id="weekly-asset-content"
+                style="display:none;">
+                <div class="weekly-asset-image-wrap">
+                  <img id="weekly-asset-image" src alt="Free Asset">
+                </div>
+                <div class="weekly-asset-info">
+                  <span class="weekly-asset-subheading"
+                    id="weekly-asset-subheading"></span>
+                  <h3 class="weekly-asset-name" id="weekly-asset-name"></h3>
+                  <p class="weekly-asset-desc" id="weekly-asset-desc"></p>
+                  <div class="weekly-asset-code-row" id="weekly-asset-code-row"
+                    style="display:none;">
+                    <span class="weekly-asset-code-label"
+                      data-i18n="options_weekly_coupon_label">Coupon Code:</span>
+                    <code class="weekly-asset-code" id="weekly-asset-code"></code>
+                    <button class="weekly-asset-copy-btn" id="weekly-asset-copy-btn"
+                      data-i18n-title="options_weekly_copy"
+                      data-i18n="options_weekly_copy">Copy</button>
+                  </div>
+                  <p class="weekly-asset-disclaimer"
+                    id="weekly-asset-disclaimer"></p>
+                  <div class="weekly-asset-actions">
+                    <a class="weekly-asset-btn primary" id="weekly-asset-link"
+                      href="#" target="_blank" rel="noopener"
+                      data-i18n="options_weekly_get">Get Free Asset</a>
+                    <button class="weekly-asset-btn secondary"
+                      id="weekly-asset-refresh"
+                      data-i18n-title="options_weekly_refresh"
+                      data-i18n="options_weekly_refresh">Refresh</button>
+                  </div>
+                </div>
+              </div>
+              <div class="weekly-asset-error" id="weekly-asset-error"
+                style="display:none;">
+                <span id="weekly-asset-error-msg"></span>
+                <button class="weekly-asset-btn secondary" id="weekly-asset-retry"
+                  data-i18n="options_weekly_retry">Retry</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="claims" id="unity-view-claims"
+          role="region" aria-labelledby="unity-sub-claims" hidden>
+          <section class="claim-history-section">
+            <div class="claim-history-header">
+              <h2 class="claim-history-title"
+                data-i18n="options_history_title">Claim History</h2>
+              <div class="claim-history-actions">
+                <span class="claim-history-count" id="ch-count-unity"
+                  aria-live="polite">0</span>
+                <button class="claim-history-btn" id="ch-export-unity"
+                  data-i18n-title="options_history_export"
+                  data-i18n="options_history_export">Export</button>
+                <button class="claim-history-btn danger" id="ch-clear-unity"
+                  data-i18n-title="options_history_clear"
+                  data-i18n="options_history_clear">Clear All</button>
+              </div>
+            </div>
+
+            <div class="claim-history-search">
+              <span class="claim-history-search-icon" aria-hidden="true">🔍</span>
+              <input type="text" data-i18n-placeholder="options_history_search"
+                placeholder="Search claimed assets..." id="ch-search-unity"
+                aria-label="Search claimed assets">
+            </div>
+
+            <div class="claim-history-list" id="ch-list-unity">
+              <div class="claim-history-empty"
+                data-i18n="options_history_loading">Loading history...</div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="library" id="unity-view-library"
+          role="region" aria-labelledby="unity-sub-library" hidden>
+          <!-- Mount point for the Unity library panel (unity-library-panel.js) -->
+          <div id="unity-library-anchor" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===================== SuperHive zone ===================== -->
+      <section class="zone-panel" data-panel="superhive" id="panel-superhive"
+        hidden role="tabpanel" aria-labelledby="tab-superhive">
+        <nav class="subnav" role="tablist" aria-label="SuperHive sections">
+          <button type="button" class="subnav-tab" role="tab"
+            id="superhive-sub-settings" data-sub="settings"
+            aria-controls="superhive-view-settings"
+            data-i18n="subnav_settings">Settings</button>
+          <button type="button" class="subnav-tab" role="tab"
+            id="superhive-sub-claims" data-sub="claims"
+            aria-controls="superhive-view-claims" aria-selected="false"
+            tabindex="-1" data-i18n="subnav_claims">My claims</button>
+        </nav>
+
+        <div class="zone-view" data-view="settings"
+          id="superhive-view-settings" role="region"
+          aria-labelledby="superhive-sub-settings">
+          <section class="options-section">
+            <h2 class="section-title" data-i18n="options_section_superhive">Superhive
+              (Blender Market)</h2>
+
+            <!-- Optional-permission gate: shown only when Superhive access is not granted yet -->
+            <div class="option-row" id="sh-permission-gate">
+              <div class="option-info">
+                <label class="option-label"
+                  data-i18n="options_superhive_access">Enable Superhive Access</label>
+                <span class="option-desc"
+                  data-i18n="options_superhive_access_desc">Grant read/write access to
+                  superhivemarket.com to enable in-page bulk add-to-cart. No purchase,
+                  no checkout. The extension is not disabled for other users.</span>
+              </div>
+              <div class="option-control">
+                <button class="btn-save btn-compact" id="sh-permission-cta"
+                  data-i18n="options_superhive_grant">Grant Access</button>
+              </div>
+            </div>
+
+            <!-- The settings live behind the gate and appear only once access is granted -->
+            <div id="sh-settings-wrap" style="display:none;">
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label"
+                    data-i18n="options_superhive_enable">Enable Superhive Support</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_enable_desc">Show the in-page panel on
+                    Superhive listings. Add-to-cart only — no purchase.</span>
+                </div>
+                <div class="option-control">
+                  <label class="toggle">
+                    <input type="checkbox" id="opt-superhive-enable" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label"
+                    data-i18n="options_superhive_free_only">Free
+                    Assets Only</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_free_only_desc">Only treat $0 / Free
+                    products as eligible for bulk add-to-cart</span>
+                </div>
+                <div class="option-control">
+                  <label class="toggle">
+                    <input type="checkbox" id="opt-superhive-free-only" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label"
+                    data-i18n="options_superhive_endless">Endless Pagination</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_endless_desc">Load every result page
+                    before bulk adding (recommended)</span>
+                </div>
+                <div class="option-control">
+                  <label class="toggle">
+                    <input type="checkbox" id="opt-superhive-endless">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label"
+                    data-i18n="options_superhive_hide_non_free">Hide Non-Free
+                    Cards</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_hide_non_free_desc">Visually hide paid
+                    products on the listing when Free-Only is on</span>
+                </div>
+                <div class="option-control">
+                  <label class="toggle">
+                    <input type="checkbox" id="opt-superhive-hide-non-free">
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label" for="opt-superhive-delay"
+                    data-i18n="options_superhive_delay">Delay Between Assets</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_delay_desc">Milliseconds between each
+                    add-to-cart POST (500–10000)</span>
+                </div>
+                <div class="option-control">
+                  <input type="number" id="opt-superhive-delay" class="option-input"
+                    min="500" max="10000" step="100" value="1200">
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label" for="opt-superhive-page-delay"
+                    data-i18n="options_superhive_page_delay">Delay Between Pages</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_page_delay_desc">Milliseconds between
+                    page fetches during endless pagination (200–10000)</span>
+                </div>
+                <div class="option-control">
+                  <input type="number" id="opt-superhive-page-delay"
+                    class="option-input" min="200" max="10000" step="100" value="700">
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label" for="opt-superhive-retries"
+                    data-i18n="options_superhive_retries">Max Retries</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_retries_desc">Retry attempts on rate
+                    limit (429/503) or server error (0–5)</span>
+                </div>
+                <div class="option-control">
+                  <input type="number" id="opt-superhive-retries" class="option-input"
+                    min="0" max="5" step="1" value="4">
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label" for="opt-superhive-page-budget"
+                    data-i18n="options_superhive_page_budget">Page Budget Per Burst</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_page_budget_desc">Maximum pages to load automatically before pausing (1–20)</span>
+                </div>
+                <div class="option-control">
+                  <input type="number" id="opt-superhive-page-budget"
+                    class="option-input" min="1" max="20" step="1" value="5">
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label" for="opt-superhive-rate-limit-streak"
+                    data-i18n="options_superhive_rate_limit_streak">Rate Limit Circuit Breaker</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_rate_limit_streak_desc">Consecutive 429/503 errors before pausing pagination (1–10)</span>
+                </div>
+                <div class="option-control">
+                  <input type="number" id="opt-superhive-rate-limit-streak"
+                    class="option-input" min="1" max="10" step="1" value="3">
+                </div>
+              </div>
+
+              <div class="option-row">
+                <div class="option-info">
+                  <label class="option-label"
+                    data-i18n="options_superhive_revoke">Revoke Superhive Access</label>
+                  <span class="option-desc"
+                    data-i18n="options_superhive_revoke_desc">Remove Superhive site
+                    access. The content script stops running on superhivemarket.com.</span>
+                </div>
+                <div class="option-control">
+                  <button class="btn-save btn-compact" id="sh-permission-revoke"
+                    data-i18n="options_superhive_revoke_btn">Revoke</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="zone-view" data-view="claims" id="superhive-view-claims"
+          role="region" aria-labelledby="superhive-sub-claims" hidden>
+          <section class="claim-history-section">
+            <div class="claim-history-header">
+              <h2 class="claim-history-title"
+                data-i18n="options_history_title">Claim History</h2>
+              <div class="claim-history-actions">
+                <span class="claim-history-count" id="ch-count-superhive"
+                  aria-live="polite">0</span>
+                <button class="claim-history-btn" id="ch-export-superhive"
+                  data-i18n-title="options_history_export"
+                  data-i18n="options_history_export">Export</button>
+                <button class="claim-history-btn danger" id="ch-clear-superhive"
+                  data-i18n-title="options_history_clear"
+                  data-i18n="options_history_clear">Clear All</button>
+              </div>
+            </div>
+
+            <div class="claim-history-search">
+              <span class="claim-history-search-icon" aria-hidden="true">🔍</span>
+              <input type="text" data-i18n-placeholder="options_history_search"
+                placeholder="Search claimed assets..." id="ch-search-superhive"
+                aria-label="Search claimed assets">
+            </div>
+
+            <div class="claim-history-list" id="ch-list-superhive">
+              <div class="claim-history-empty"
+                data-i18n="options_history_loading">Loading history...</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Save -->
+      <div class="save-row">
+        <button class="btn-save" id="btn-save" data-i18n="options_save">Save
+          Settings</button>
+        <span class="save-status" id="save-status" data-i18n="options_saved">✓
+          Saved</span>
+      </div>
+
+      <!-- Footer -->
+      <footer class="options-footer">
+        <span data-i18n="options_footer">Fab and Unity Assets</span>
+      </footer>
+    </main>
+
+    <script src="../shared/i18n.js"></script>
+    <script src="options.js"></script>
+    <script type="module" src="library-panel.js"></script>
+    <script type="module" src="unity-library-panel.js"></script>
+  </body>
+</html>
