@@ -1,0 +1,27 @@
+Fab and Unity Assets claims the free assets on FAB (fab.com) and the Unity Asset Store for the account you are signed in to, and keeps a history of everything it claimed.
+
+FAB gives away a few assets for a limited time several times a month, and the Unity Asset Store has a weekly free asset with a coupon code. Both are easy to miss, and a catalog of free assets takes a long time to claim one by one.
+
+ON FAB
+Open a catalog page such as Limited-Time Free. A small panel at the top of the page lists the free assets you don't own yet. Press Start and the extension adds them to your library one at a time, with pauses between claims. It picks the license you prefer (Personal or Professional) and switches to the other one when only that one is free. Assets already in your library can be hidden from the catalog.
+
+ON THE UNITY ASSET STORE
+Open a listing filtered to free assets and press Start. The extension claims each free asset you don't own and can move on to the next page by itself. The delay between assets and between pages is adjustable.
+
+ON SUPERHIVE (OPTIONAL)
+After you grant access to superhivemarket.com in the settings, the panel can add the free products of a listing to your cart. It never checks out or buys anything.
+
+GIVEAWAYS AND NOTIFICATIONS
+Every six hours the extension checks the current FAB limited-time giveaway and the Unity weekly free asset. A new FAB giveaway comes with a notification, and the number on the toolbar icon shows how many free assets you haven't looked at yet. The settings page shows the giveaway with a link to each asset, and the Unity coupon code with a Copy button.
+
+HISTORY AND STATS
+Every claim is saved with its name, date, store and original price. You can search the history, export it as JSON, and see how many assets you have claimed and roughly how much they would have cost. An optional library index keeps a searchable list of the assets you own on FAB and Unity.
+
+PRIVACY
+The extension talks only to fab.com, assetstore.unity.com and, if you enable it, superhivemarket.com, through the session you are already signed in with. It has no server, no analytics and no remote code. History, stats and settings stay in your browser. Privacy policy: https://tessermind.github.io/Fab-and-Unity-Assets/privacy.html
+
+The interface is available in English and Russian.
+
+Source code: https://github.com/tessermind/Fab-and-Unity-Assets
+
+Fab and Unity Assets is an independent tool. It is not made by, endorsed by or affiliated with Epic Games, Unity Technologies or Superhive. Fab is a trademark of Epic Games, Inc. Unity is a trademark of Unity Technologies.

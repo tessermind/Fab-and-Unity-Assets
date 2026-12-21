@@ -54,6 +54,14 @@ const summarizeListing = (listing) => {
   };
 };
 
+// FAB sometimes ships "Limited-Time Free (Until ... ET" without the ")".
+const closeParen = (title) => {
+  if (!title) return title;
+  const open = (title.match(/\(/g) || []).length;
+  const shut = (title.match(/\)/g) || []).length;
+  return open > shut ? title + ')' : title;
+};
+
 export const parseBladePayload = (json) => {
   if (!json || !json.tiles || !json.tiles.length) return null;
 
@@ -63,7 +71,7 @@ export const parseBladePayload = (json) => {
   if (!assets.length) return null;
 
   return {
-    title: json.title || 'FAB Limited-Time Free',
+    title: closeParen(json.title) || 'FAB Limited-Time Free',
     isLimitedFreeContent: !!json.isLimitedFreeContent,
     assets,
     fetchedAt: Date.now(),

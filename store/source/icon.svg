@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26204a"/>
+      <stop offset="1" stop-color="#141729"/>
+    </linearGradient>
+    <clipPath id="top"><polygon points="64,26 99,46 64,66 29,46"/></clipPath>
+    <clipPath id="left"><polygon points="29,46 64,66 64,108 29,88"/></clipPath>
+    <clipPath id="right"><polygon points="64,66 99,46 99,88 64,108"/></clipPath>
+  </defs>
+  <rect class="tile" x="8" y="8" width="112" height="112" rx="26" fill="url(#bg)"/>
+  <polygon points="64,26 99,46 64,66 29,46" fill="#8ff0dd"/>
+  <polygon points="29,46 64,66 64,108 29,88" fill="#3dbfa9"/>
+  <polygon points="64,66 99,46 99,88 64,108" fill="#25897c"/>
+  <g stroke="#ffc94d" stroke-width="8" stroke-linecap="butt">
+    <line x1="46.5" y1="36" x2="81.5" y2="56" clip-path="url(#top)"/>
+    <line x1="81.5" y1="36" x2="46.5" y2="56" clip-path="url(#top)"/>
+    <line x1="46.5" y1="50" x2="46.5" y2="104" clip-path="url(#left)"/>
+    <line x1="81.5" y1="50" x2="81.5" y2="104" clip-path="url(#right)" stroke="#e0a832"/>
+  </g>
+  <g class="bow" fill="#ffc94d" stroke="#c98d1c" stroke-width="2" stroke-linejoin="round">
+    <path d="M64 46 C 56 36, 46 40, 52 47 C 55 50, 60 48, 64 46 Z"/>
+    <path d="M64 46 C 72 36, 82 40, 76 47 C 73 50, 68 48, 64 46 Z"/>
+    <circle cx="64" cy="46" r="3.5"/>
+  </g>
+</svg>

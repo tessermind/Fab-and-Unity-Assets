@@ -18,6 +18,8 @@ export const stripMarkup = (markup, { nbsp = false } = {}) => {
   for (const [pattern, char] of ENTITIES) {
     text = text.replace(pattern, char);
   }
+  text = text.replace(/&#(x[0-9a-f]+|\d+);/gi, (_, code) =>
+    String.fromCodePoint(code[0].toLowerCase() === 'x' ? parseInt(code.slice(1), 16) : Number(code)));
   if (nbsp) text = text.replace(/&nbsp;/g, ' ');
   return text.trim();
 };

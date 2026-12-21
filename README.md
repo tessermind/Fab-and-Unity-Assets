@@ -11,6 +11,8 @@ the browser.
 ## Layout
 - `extension/` — source, loaded as an unpacked extension.
 - `dist/` — store-ready zip (when published).
+- `store/` — Chrome Web Store listing text, screenshots, promo tile and `SUBMIT.md` with what to enter in each field.
+- `docs/` — GitHub Pages site: guide and privacy policy.
 
 ## Install (developer mode)
 1. chrome://extensions → enable Developer mode.

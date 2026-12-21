@@ -401,12 +401,6 @@
   "options_superhive_revoke_desc": {
     "message": "Нажмите, чтобы отозвать доступ"
   },
-  "options_support_message": {
-    "message": "Поддержать развитие проекта"
-  },
-  "options_support_submessage": {
-    "message": "Создано с ❤️ и большим усердием. Ваша поддержка помогает нам продолжать разработку полезных инструментов для всех."
-  },
   "options_unity_auto_paginate": {
     "message": "Автопереход по страницам"
   },

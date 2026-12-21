@@ -63,6 +63,8 @@
     return '';
   }
 
+  const SHIPPED_LOCALES = ['en', 'ru'];
+
   // One locale bundle attempt; null means "not available, keep trying".
   async function tryFetchLocale(lang) {
     const url = messagesUrl(lang);
@@ -87,9 +89,10 @@
       console.warn(LOG, 'Could not read UI language (context invalidated):', err);
     }
 
+    // Only probe folders that ship in _locales, so a missing en_US never logs a 404.
     const normalized = uiLang.replace('-', '_');
-    const candidates = [normalized];
-    if (normalized.includes('_')) candidates.push(normalized.split('_')[0]);
+    const candidates = [normalized, normalized.split('_')[0]]
+      .filter((lang, i, all) => SHIPPED_LOCALES.includes(lang) && all.indexOf(lang) === i);
     console.log(LOG, 'Auto mode — browser language:', uiLang, '→ candidates:', candidates);
 
     for (const lang of candidates) {

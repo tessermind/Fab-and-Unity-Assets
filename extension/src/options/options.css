@@ -288,8 +288,7 @@ a { color: var(--accent); }
 .options-section,
 .claim-history-section,
 .stats-card,
-.accounts-card,
-.support-section {
+.accounts-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -297,7 +296,7 @@ a { color: var(--accent); }
   padding: var(--sp-5);
 }
 
-.stats-card, .accounts-card, .support-section { margin-bottom: var(--sp-5); }
+.stats-card, .accounts-card { margin-bottom: var(--sp-5); }
 .zone-panel { display: block; }
 
 .section-title {
@@ -1028,9 +1027,6 @@ a.claim-history-item:hover { background: var(--accent-soft); }
 
 /* ---- Support + footer ------------------------------------------------------ */
 
-.support-section { text-align: center; }
-.support-message { font-size: 14px; font-weight: 600; }
-.support-submessage { font-size: 12px; color: var(--muted); margin-top: var(--sp-2); }
 
 .options-footer {
   text-align: center;
