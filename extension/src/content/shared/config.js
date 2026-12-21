@@ -32,7 +32,6 @@
     unityDelayBeforeNextPage: 10000,
     // Superhive (Blender Market) — add-to-cart only, never purchases.
     superhiveEnabled: true,
-    superhiveFreeOnly: true,
     superhiveEndlessPagination: false,
     superhiveHideNonFree: false,
     superhiveDelayBetweenAssets: 1200,

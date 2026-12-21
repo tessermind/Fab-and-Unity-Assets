@@ -53,6 +53,44 @@
     el.textContent = t('island_stats_line', count, '$' + fmtNum(convertToUsd(total.savings)));
   }
 
+  // Which account the claims go to. Superhive only fills a cart, so no line.
+  let accountsData = null;
+
+  function renderAccountLine() {
+    const el = panelRef ? panelRef.querySelector('#fab-grab-account') : null;
+    if (!el) return;
+    const site = state.currentSite;
+    const entry = accountsData && accountsData[site];
+    if (site !== 'fab' && site !== 'unity') {
+      el.style.display = 'none';
+      return;
+    }
+    el.style.display = '';
+    el.classList.remove('eu-account-out');
+    if (entry && entry.name) {
+      el.textContent = t('panel_account_to', entry.name);
+    } else if (entry && entry.checkedAt) {
+      el.textContent = t('panel_account_signed_out');
+      el.classList.add('eu-account-out');
+    } else {
+      el.textContent = t('panel_account_unknown');
+    }
+  }
+
+  function setupAccountLine() {
+    chrome.storage.local.get({ euAccounts: null }, (stored) => {
+      if (chrome.runtime.lastError) return;
+      accountsData = stored.euAccounts;
+      renderAccountLine();
+    });
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area === 'local' && changes.euAccounts) {
+        accountsData = changes.euAccounts.newValue;
+        renderAccountLine();
+      }
+    });
+  }
+
   function setupStatsLine() {
     chrome.storage.local.get({ euStats: null }, (stored) => {
       if (chrome.runtime.lastError) return;
@@ -73,7 +111,7 @@
     'panel_license_pref',
     'panel_hide_owned', 'panel_claim_history',
     'panel_product_delay', 'panel_auto_paginate', 'panel_page_delay',
-    'panel_superhive_free_only', 'panel_superhive_endless',
+    'panel_superhive_endless',
     'panel_superhive_hide_non_free', 'panel_superhive_asset_delay',
     'panel_superhive_page_delay', 'panel_superhive_page_budget',
   ];
@@ -109,6 +147,7 @@
         </div>
         <button class="eu-panel-close" id="fab-grab-panel-close">✕</button>
       </div>
+      <div class="eu-panel-account" id="fab-grab-account"></div>
 
       <div class="eu-panel-body">
 
@@ -141,7 +180,6 @@
           ${numberRow('panel_product_delay', 'fab-grab-unity-delay', 'min="200" max="10000" step="100" value="500"', 'eu-unity-only', true)}
           ${toggleRow('panel_auto_paginate', 'fab-grab-auto-paginate', 'eu-unity-only', true)}
           ${numberRow('panel_page_delay', 'fab-grab-page-delay', 'min="3000" max="60000" step="1000" value="10000"', 'eu-unity-only', true)}
-          ${toggleRow('panel_superhive_free_only', 'fab-grab-superhive-free-only', 'eu-superhive-only', true)}
           ${toggleRow('panel_superhive_endless', 'fab-grab-superhive-endless', 'eu-superhive-only', false)}
           ${toggleRow('panel_superhive_hide_non_free', 'fab-grab-superhive-hide-non-free', 'eu-superhive-only', false)}
           ${numberRow('panel_superhive_asset_delay', 'fab-grab-superhive-delay', 'min="500" max="10000" step="100" value="1200"', 'eu-superhive-only', true)}
@@ -167,7 +205,7 @@
       </div>
 
       <div class="eu-panel-foot">
-        <span class="eu-version" id="fab-grab-footer-version">${t('panel_auto_redeem')} v1.0.0</span>
+        <span class="eu-version" id="fab-grab-footer-version">${t('panel_auto_redeem')}</span>
         <span class="eu-foot-stats" id="fab-grab-foot-stats"></span>
       </div>`;
 
@@ -185,8 +223,9 @@
     const siteLabelEl = $('#fab-grab-site-label');
     if (siteLabelEl) siteLabelEl.textContent = titleText();
     const footerVersion = $('#fab-grab-footer-version');
-    if (footerVersion) footerVersion.textContent = titleText() + ' v1.0.0';
+    if (footerVersion) footerVersion.textContent = titleText() + ' v' + chrome.runtime.getManifest().version;
     setupStatsLine();
+    setupAccountLine();
 
     // The start button is phrased per marketplace (Superhive = "Add to cart").
     if (startBtn) {
@@ -307,7 +346,6 @@
       }
     };
 
-    bindToggle($('#fab-grab-superhive-free-only'), (cfg) => cfg.superhiveFreeOnly !== false, set('superhiveFreeOnly'), applySuperhiveFilter);
 
     const shEndlessCheckbox = $('#fab-grab-superhive-endless');
     if (shEndlessCheckbox) {
@@ -372,7 +410,7 @@
     if (siteLabelEl) siteLabelEl.textContent = titleText();
 
     const footerVersion = panelRef.querySelector('#fab-grab-footer-version');
-    if (footerVersion) footerVersion.textContent = titleText() + ' v1.0.0';
+    if (footerVersion) footerVersion.textContent = titleText() + ' v' + chrome.runtime.getManifest().version;
     renderStatsLine();
 
     const start = panelRef.querySelector('#fab-grab-start');

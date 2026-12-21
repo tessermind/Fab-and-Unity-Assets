@@ -94,6 +94,28 @@
     if (area === 'local' && changes.euStats) renderStats(changes.euStats.newValue);
   });
 
+  // Which account each store would claim to, as last seen on that store.
+  const renderAccounts = (accounts) => {
+    for (const site of ['fab', 'unity']) {
+      const el = document.getElementById('eu-account-' + site);
+      if (!el) continue;
+      const entry = accounts && accounts[site];
+      const name = entry && entry.name;
+      el.textContent = name || t(entry && entry.checkedAt ? 'accounts_signed_out' : 'accounts_none');
+      el.classList.toggle('eu-account-name--none', !name);
+    }
+  };
+
+  chrome.storage.local.get({ euAccounts: null }, (stored) => {
+    if (chrome.runtime.lastError) return;
+    renderAccounts(stored.euAccounts);
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && changes.euAccounts) renderAccounts(changes.euAccounts.newValue);
+  });
+
+  document.getElementById('eu-build').textContent = 'v' + chrome.runtime.getManifest().version;
+
   const detectActiveTab = async () => {
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });

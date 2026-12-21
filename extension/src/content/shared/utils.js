@@ -207,8 +207,27 @@
     return FREE_LABELS.has(word);
   }
 
+  // Content scripts live in an isolated world, so patching history.pushState
+  // never sees the site's own calls. Watch the URL instead: the Navigation API
+  // where Chrome has it, a one-second poll otherwise.
+  function onUrlChange(callback) {
+    let last = location.href;
+    const check = () => {
+      if (location.href === last) return;
+      last = location.href;
+      callback(last);
+    };
+    if (window.navigation && window.navigation.addEventListener) {
+      window.navigation.addEventListener('navigatesuccess', check);
+    } else {
+      setInterval(check, 1000);
+    }
+    window.addEventListener('popstate', check);
+  }
+
   ns.utils = {
     wait,
+    onUrlChange,
     isFreeLabel,
     log,
     debug,

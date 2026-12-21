@@ -149,7 +149,7 @@ function renderWindow(force) {
   for (let n = start; n < end; n++) {
     const item = visible[n];
     html += '<div class="eu-lib-row">' +
-      '<img loading="lazy" decoding="async" src="' + esc(item.img) + '" alt="">' +
+      '<img loading="lazy" decoding="async" src="' + esc(window.__euSafeImageUrl(item.img)) + '" alt="">' +
       '<div class="eu-lib-txt">' +
         '<a class="eu-lib-t" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
           esc(item.title) + '</a>' +

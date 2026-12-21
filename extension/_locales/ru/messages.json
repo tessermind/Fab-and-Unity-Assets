@@ -8,6 +8,9 @@
   "accounts_note": {
     "message": "Ассеты поступают на тот аккаунт, под которым браузер сейчас авторизован. Определение аккаунтов обновляется автоматически."
   },
+  "accounts_signed_out": {
+    "message": "Вход не выполнен"
+  },
   "accounts_superhive": {
     "message": "Superhive"
   },
@@ -89,9 +92,6 @@
   "error_no_response": {
     "message": "Нет ответа от фонового скрипта."
   },
-  "error_no_url": {
-    "message": "URL-адрес не указан"
-  },
   "island_stats_line": {
     "message": "Получено: $1 · Сэкономлено ≈ $2"
   },
@@ -100,6 +100,15 @@
   },
   "manifest_name": {
     "message": "Fab and Unity Assets"
+  },
+  "monthly_account_signed_out": {
+    "message": "Вы не вошли на fab.com. Войдите там, прежде чем забирать."
+  },
+  "monthly_account_to": {
+    "message": "Ассеты пойдут на аккаунт FAB $1"
+  },
+  "monthly_account_unknown": {
+    "message": "Аккаунт FAB ещё не проверен. Откройте fab.com, и он появится здесь."
   },
   "monthly_asset_count": {
     "message": "$1 ассет"
@@ -365,12 +374,6 @@
   "options_superhive_endless_desc": {
     "message": "Загрузить все страницы результатов перед массовым добавлением (рекомендуется)"
   },
-  "options_superhive_free_only": {
-    "message": "Только бесплатные ассеты"
-  },
-  "options_superhive_free_only_desc": {
-    "message": "Считать подходящими для массового добавления только продукты $0 / Бесплатно"
-  },
   "options_superhive_grant": {
     "message": "Предоставить доступ"
   },
@@ -378,7 +381,7 @@
     "message": "Скрывать платные карточки"
   },
   "options_superhive_hide_non_free_desc": {
-    "message": "Визуально скрывать платные продукты, когда включено «Только бесплатные»"
+    "message": "Скрывать платные продукты в списке"
   },
   "options_superhive_page_budget": {
     "message": "Бюджет страниц на запуск"
@@ -455,6 +458,15 @@
   "options_weekly_title": {
     "message": "Еженедельный бесплатный ассет Unity"
   },
+  "panel_account_signed_out": {
+    "message": "Вход не выполнен: сначала войдите в аккаунт магазина"
+  },
+  "panel_account_to": {
+    "message": "Ассеты пойдут на аккаунт: $1"
+  },
+  "panel_account_unknown": {
+    "message": "Аккаунт: проверяю…"
+  },
   "panel_auto_paginate": {
     "message": "Автостраницы"
   },
@@ -514,9 +526,6 @@
   },
   "panel_superhive_endless": {
     "message": "Бесконечные страницы"
-  },
-  "panel_superhive_free_only": {
-    "message": "Только бесплатно"
   },
   "panel_superhive_go_to_cart": {
     "message": "Открыть корзину Superhive"

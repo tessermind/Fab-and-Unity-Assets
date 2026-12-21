@@ -152,7 +152,29 @@
       countEl.textContent = state.assetsClaimed + '/' + total;
     }
 
-    if (state.expanded) ns.ui.expandedPanel.updateButtons();
+    if (state.expanded) {
+      ns.ui.expandedPanel.updateButtons();
+      syncOpenList();
+    }
+  }
+
+  // While the panel is open, rebuild the list when the assets or their
+  // statuses change (rescan after navigation, progress during a run), and
+  // keep the search filter applied.
+  let listSignature = '';
+
+  function syncOpenList() {
+    const assets = state.assetsFound || [];
+    const signature = assets.length + ':' + assets.map((a) => a.status + (a.license || '')).join(',');
+    if (signature === listSignature) return;
+    listSignature = signature;
+
+    const listEl = panelEl.querySelector('#fab-grab-assets-list');
+    if (!listEl || !ns.ui.assetsList) return;
+    ns.ui.assetsList.update(listEl);
+    ns.ui.assetsList.updateCount(panelEl.querySelector('#fab-grab-assets-count'));
+    const searchInput = panelEl.querySelector('#fab-grab-search-input');
+    if (searchInput && searchInput.value && ns.ui.search) ns.ui.search.filter(searchInput, listEl);
   }
 
   function setStatus(text) {

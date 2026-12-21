@@ -8,6 +8,9 @@
   "accounts_note": {
     "message": "Claims go to whichever account the browser is currently signed into. Account detection updates automatically."
   },
+  "accounts_signed_out": {
+    "message": "Not signed in"
+  },
   "accounts_superhive": {
     "message": "Superhive"
   },
@@ -89,9 +92,6 @@
   "error_no_response": {
     "message": "No response from background."
   },
-  "error_no_url": {
-    "message": "No URL provided"
-  },
   "island_stats_line": {
     "message": "Claimed: $1 · Saved ≈ $2"
   },
@@ -100,6 +100,15 @@
   },
   "manifest_name": {
     "message": "Fab and Unity Assets"
+  },
+  "monthly_account_signed_out": {
+    "message": "Not signed in to fab.com. Sign in there before claiming."
+  },
+  "monthly_account_to": {
+    "message": "Assets go to the FAB account $1"
+  },
+  "monthly_account_unknown": {
+    "message": "FAB account not checked yet. Open fab.com once to see it here."
   },
   "monthly_asset_count": {
     "message": "$1 asset"
@@ -365,12 +374,6 @@
   "options_superhive_endless_desc": {
     "message": "Load every result page before bulk adding (recommended)"
   },
-  "options_superhive_free_only": {
-    "message": "Free Assets Only"
-  },
-  "options_superhive_free_only_desc": {
-    "message": "Only treat $0 / Free products as eligible for bulk add-to-cart"
-  },
   "options_superhive_grant": {
     "message": "Grant Access"
   },
@@ -378,7 +381,7 @@
     "message": "Hide Non-Free Cards"
   },
   "options_superhive_hide_non_free_desc": {
-    "message": "Visually hide paid products on the listing when Free-Only is on"
+    "message": "Hide paid products on the listing"
   },
   "options_superhive_page_budget": {
     "message": "Page Budget Per Burst"
@@ -455,6 +458,15 @@
   "options_weekly_title": {
     "message": "Unity Weekly Free Asset"
   },
+  "panel_account_signed_out": {
+    "message": "Not signed in: sign in to this store first"
+  },
+  "panel_account_to": {
+    "message": "Claims go to: $1"
+  },
+  "panel_account_unknown": {
+    "message": "Account: checking…"
+  },
   "panel_auto_paginate": {
     "message": "Auto-Paginate"
   },
@@ -514,9 +526,6 @@
   },
   "panel_superhive_endless": {
     "message": "Endless Pages"
-  },
-  "panel_superhive_free_only": {
-    "message": "Free Only"
   },
   "panel_superhive_go_to_cart": {
     "message": "🛒 Go to cart"

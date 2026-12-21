@@ -288,6 +288,7 @@
             id="monthly-free-section">
             <h2 class="section-title" data-i18n="options_monthly_title">FAB Monthly
               Free Assets</h2>
+            <p class="monthly-free-account" id="monthly-free-account"></p>
             <div class="monthly-free-card" id="monthly-free-card">
               <div class="monthly-free-loading" id="monthly-free-loading">
                 <div class="monthly-free-spinner"></div>
@@ -585,23 +586,6 @@
               <div class="option-row">
                 <div class="option-info">
                   <label class="option-label"
-                    data-i18n="options_superhive_free_only">Free
-                    Assets Only</label>
-                  <span class="option-desc"
-                    data-i18n="options_superhive_free_only_desc">Only treat $0 / Free
-                    products as eligible for bulk add-to-cart</span>
-                </div>
-                <div class="option-control">
-                  <label class="toggle">
-                    <input type="checkbox" id="opt-superhive-free-only" checked>
-                    <span class="toggle-slider"></span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="option-row">
-                <div class="option-info">
-                  <label class="option-label"
                     data-i18n="options_superhive_endless">Endless Pagination</label>
                   <span class="option-desc"
                     data-i18n="options_superhive_endless_desc">Load every result page
@@ -622,7 +606,7 @@
                     Cards</label>
                   <span class="option-desc"
                     data-i18n="options_superhive_hide_non_free_desc">Visually hide paid
-                    products on the listing when Free-Only is on</span>
+                    products on the listing</span>
                 </div>
                 <div class="option-control">
                   <label class="toggle">
@@ -765,6 +749,7 @@
     </main>
 
     <script src="../shared/i18n.js"></script>
+    <script src="../shared/safe-url.js"></script>
     <script src="options.js"></script>
     <script type="module" src="library-panel.js"></script>
     <script type="module" src="unity-library-panel.js"></script>

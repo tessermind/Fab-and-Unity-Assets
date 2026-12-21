@@ -18,6 +18,45 @@
   let processed = new WeakSet();
   let active = false;
 
+  // The "Saved in My Library" label is English-only, so ownership also comes
+  // from FAB's listing-states API, which answers the same in every language.
+  const ownedIds = new Set();
+  const askedIds = new Set();
+  const cardsById = new Map();
+  let lookupTimer = null;
+
+  function listingIdOf(card) {
+    const link = card.querySelector('a[href*="/listings/"]');
+    const match = link && link.getAttribute('href').match(/\/listings\/([^/?#]+)/);
+    return match ? match[1] : null;
+  }
+
+  function hideCard(card) {
+    if (card.classList.contains(HIDDEN_CLASS)) return;
+    card.classList.add(HIDDEN_CLASS);
+    hiddenCount++;
+  }
+
+  function scheduleOwnershipLookup() {
+    clearTimeout(lookupTimer);
+    lookupTimer = setTimeout(lookupOwnership, 400);
+  }
+
+  async function lookupOwnership() {
+    const fetchStates = ns.assetProcessor && ns.assetProcessor.fetchListingStates;
+    const ids = [...cardsById.keys()].filter((id) => !askedIds.has(id));
+    if (!fetchStates || ids.length === 0) return;
+    ids.forEach((id) => askedIds.add(id));
+
+    const owned = await fetchStates(ids);
+    for (const id of owned) ownedIds.add(id);
+    if (!active) return;
+    for (const id of owned) {
+      const card = cardsById.get(id);
+      if (card && card.isConnected) hideCard(card);
+    }
+  }
+
   function injectStyle() {
     if (document.getElementById(STYLE_ID)) return;
     const style = document.createElement('style');
@@ -83,9 +122,14 @@
 
     if (!utils.isCatalogPage()) return;
 
-    if (isSavedInLibrary(card)) {
-      card.classList.add(HIDDEN_CLASS);
-      hiddenCount++;
+    const id = listingIdOf(card);
+    if (isSavedInLibrary(card) || (id && ownedIds.has(id))) {
+      hideCard(card);
+      return;
+    }
+    if (id && !askedIds.has(id)) {
+      cardsById.set(id, card);
+      scheduleOwnershipLookup();
     }
   }
 
@@ -186,6 +230,7 @@
     toggle: toggleFeature,
     isActive: () => active,
     getHiddenCount: () => hiddenCount,
+    isOwnedId: (id) => ownedIds.has(id),
     scanAll: rescanEverything
   };
 })();

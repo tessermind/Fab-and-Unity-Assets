@@ -23,7 +23,7 @@ The extension is free, unofficial, and not affiliated with Epic Games, Unity Tec
 
 ## How to use it
 
-Sign in to fab.com and assetstore.unity.com in the same browser first. Claims go to whichever account is signed in.
+Sign in to fab.com and assetstore.unity.com in the same browser first. Claims go to whichever account is signed in. The panel on the store page, the extension popup and the giveaway list in the settings show that account's name, or say that you are not signed in.
 
 ### FAB
 

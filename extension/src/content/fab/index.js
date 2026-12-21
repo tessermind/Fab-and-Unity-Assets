@@ -89,20 +89,7 @@
   }
 
   function hookSpaNavigation() {
-    const priorPush = history.pushState;
-    const priorReplace = history.replaceState;
-
-    history.pushState = function (...args) {
-      priorPush.apply(this, args);
-      broadcastNavigation();
-    };
-
-    history.replaceState = function (...args) {
-      priorReplace.apply(this, args);
-      broadcastNavigation();
-    };
-
-    window.addEventListener('popstate', broadcastNavigation);
+    utils.onUrlChange(broadcastNavigation);
 
     const debouncedRescan = utils.debounce(rescanVisibleAssets, RESCAN_DEBOUNCE_MS);
 

@@ -324,12 +324,12 @@
 
       if (!cardShowsFreePrice(card)) continue;
 
-      if (cardShowsOwned(card)) {
+      const assetId = readAssetId(card);
+      if (cardShowsOwned(card) || (assetId && ns.hideOwned?.isOwnedId?.(assetId))) {
         utils.debug(`[Selector:CardDetect] Skipping owned asset: ${readAssetName(card)}`);
         continue;
       }
 
-      const assetId = readAssetId(card);
       if (isHandledThisSession(card, assetId)) {
         utils.debug(`[Selector:CardDetect] Skipping session-claimed asset: ${readAssetName(card)}`);
         continue;
@@ -711,7 +711,8 @@
     if (!ids?.length) return owned;
 
     for (let i = 0; i < ids.length; i += LISTING_STATES_CHUNK) {
-      if (state.shouldStop) break;
+      // Stop only aborts a running claim; hide-owned lookups run outside one.
+      if (state.isRunning && state.shouldStop) break;
       const chunk = ids.slice(i, i + LISTING_STATES_CHUNK);
       const query = chunk.map((id) => `listing_ids=${encodeURIComponent(id)}`).join('&');
 
@@ -1295,9 +1296,9 @@
   }
 
   // ── Signed-in account probe (best-effort, never throws) ─────────────
-  // One fetch of the same-origin profile endpoint per content-script load
-  // (after a short settle delay), refreshed on SPA navigation at most every
-  // five minutes. Detection failures keep whatever identity was known.
+  // One fetch of the same-origin profile endpoint per page load, refreshed on
+  // SPA navigation at most every five minutes. 401/403 records "signed out";
+  // other failures keep whatever identity was known.
   let accountProbeRunning = false;
   let accountProbeAt = 0;
   const ACCOUNT_PROBE_THROTTLE_MS = 5 * 60 * 1000;
@@ -1312,7 +1313,11 @@
         credentials: 'include',
         headers: { Accept: 'application/json' }
       });
-      if (!res.ok) return; // signed out or transient: keep the cached name
+      if (res.status === 401 || res.status === 403) {
+        ns.claimHistory?.setAccount('fab', null);
+        return;
+      }
+      if (!res.ok) return; // transient: keep the cached name
       const data = await res.json();
       const user = data && typeof data.user === 'object' && data.user ? data.user : data;
       const name = (user && (user.username || user.display_name || user.displayName || user.name)) || null;
@@ -1352,6 +1357,8 @@
   // 'claimed', 'owned', or the failure reason.
   async function claimListingsById(listings) {
     if (state.isRunning) return { error: 'busy' };
+    accountProbeAt = 0;
+    await probeSignedInAccount();
     const csrf = readCsrfToken();
     if (!csrf) return { error: 'signed_out' };
 

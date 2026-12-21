@@ -65,19 +65,7 @@
   // Superhive is server-rendered paginated, but search/category views can use
   // history navigation; treat any URL change as a rescan trigger.
   function watchInPageNavigation() {
-    const nativePush = history.pushState;
-    const nativeReplace = history.replaceState;
-    const emitNavigation = () => window.dispatchEvent(new Event('superhive:navigation'));
-
-    history.pushState = function pushState(...args) {
-      nativePush.apply(this, args);
-      emitNavigation();
-    };
-    history.replaceState = function replaceState(...args) {
-      nativeReplace.apply(this, args);
-      emitNavigation();
-    };
-    window.addEventListener('popstate', emitNavigation);
+    utils.onUrlChange(() => window.dispatchEvent(new Event('superhive:navigation')));
 
     const debouncedRescan = utils.debounce(() => rescanAssets(), 800);
     window.addEventListener('superhive:navigation', () => {
@@ -146,13 +134,13 @@
     }, 60000);
   };
 
-  // Keep free-only / hide-non-free toggles live across tabs (panel or options
+  // Keep the hide-non-free toggle live across tabs (panel or options
   // page changed elsewhere).
   ns.onConfigChangePrev = ns.onConfigChange;
   if (config) {
     chrome.storage.onChanged.addListener((changes, area) => {
       if (area !== 'sync') return;
-      if ('superhiveFreeOnly' in changes || 'superhiveHideNonFree' in changes) {
+      if ('superhiveHideNonFree' in changes) {
         ns.assetProcessor.applyHideNonFree();
       }
     });

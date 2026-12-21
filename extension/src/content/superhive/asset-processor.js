@@ -141,10 +141,13 @@
 
   function getFreeAssetCards() {
     const cards = [];
+    let seen = 0;
     for (const element of document.querySelectorAll(PAGE_HOOKS.card)) {
-      // All cards are surfaced (non-free ones exist to be hidden when the
-      // free-only filter is on); the bulk run re-filters by price on the page.
+      // Every card counts toward pagination; only free ones are listed, so the
+      // panel's "found" number is what the run can actually add.
+      seen++;
       traveledSlugs.add(productHrefOf(element));
+      if (!isFree(element)) continue;
       cards.push({
         element,
         name: cardTitleOf(element),
@@ -154,8 +157,7 @@
         actionType: null,
       });
     }
-    const freeCount = cards.filter((c) => isFree(c.element)).length;
-    utils.log(`[Superhive] Detected ${cards.length} listing card(s) (${freeCount} free).`);
+    utils.log(`[Superhive] Detected ${seen} listing card(s) (${cards.length} free).`);
     return cards;
   }
 
@@ -447,10 +449,10 @@
     }
   }
 
-  /* ── Free-only / hide-non-free filter ─────────────────────────────── */
+  /* ── Hide-non-free filter ─────────────────────────────────────────── */
   function applyHideNonFree() {
     if (state.isRunning) return;
-    const hideActive = config.superhiveFreeOnly && config.superhiveHideNonFree;
+    const hideActive = !!config.superhiveHideNonFree;
     for (const card of document.querySelectorAll(PAGE_HOOKS.card)) {
       if (!hideActive) {
         card.style.display = '';

@@ -293,6 +293,7 @@
   let unityAccountProbeAt = 0;
   const UNITY_ACCOUNT_PROBE_THROTTLE_MS = 5 * 60 * 1000;
   const UNITY_ACCOUNT_SELECTORS = [
+    "button[aria-label*='profile' i] img",
     "header button[aria-label*='ccount'] img",
     "button[aria-label*='ccount'] img",
     '.user-info',
@@ -302,10 +303,37 @@
   ];
   const UNITY_ACCOUNT_NOISE = /^(sign\s*in|log\s*in|account|profile)$/i;
 
-  function probeUnityAccount() {
+  async function askGraphqlForAccount() {
+    const csrfToken = readCsrfCookie();
+    if (!csrfToken) return undefined;
+    const res = await fetch(CLAIM_API, {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'x-csrf-token': csrfToken,
+        'x-requested-with': 'XMLHttpRequest',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ query: 'query CurrentUser { currentUser { id name username } }', variables: {} }),
+    });
+    if (!res.ok) return undefined;
+    const body = await res.json();
+    if (!body || !body.data || !('currentUser' in body.data)) return undefined;
+    const user = body.data.currentUser;
+    if (!user) return null;
+    return String(user.name || user.username || '').trim() || undefined;
+  }
+
+  async function probeUnityAccount() {
     try {
       if (Date.now() - unityAccountProbeAt < UNITY_ACCOUNT_PROBE_THROTTLE_MS) return;
       unityAccountProbeAt = Date.now();
+      // undefined: the API did not say; null: it said nobody is signed in.
+      const fromApi = await askGraphqlForAccount().catch(() => undefined);
+      if (fromApi !== undefined) {
+        ns.claimHistory?.setAccount('unity', fromApi);
+        return;
+      }
       for (const selector of UNITY_ACCOUNT_SELECTORS) {
         for (const el of document.querySelectorAll(selector)) {
           const text = String(el.getAttribute('alt') || el.textContent || '')

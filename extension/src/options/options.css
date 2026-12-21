@@ -648,6 +648,15 @@ input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
 
 .monthly-free-title { font-size: 15px; font-weight: 700; }
 
+.monthly-free-account {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.monthly-free-account--out { color: #e5533d; }
+
 .monthly-free-badge {
   background: var(--sale-bg);
   color: var(--sale);
@@ -718,6 +727,13 @@ input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
 .monthly-free-item-meta {
   display: flex;
   gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-top: var(--sp-2);
+}
+
+.monthly-free-item-formats {
+  display: flex;
+  gap: 4px;
   flex-wrap: wrap;
   margin-top: var(--sp-2);
 }

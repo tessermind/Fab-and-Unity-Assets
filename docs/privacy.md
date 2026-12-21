@@ -17,7 +17,7 @@ The extension works on fab.com and assetstore.unity.com, and on superhivemarket.
 
 On these sites it reads the catalog page you have open to find free assets, and it uses the sites' own web endpoints to claim them, check which assets you already own and, if you turn on the library index, list the assets in your library. It uses the session you are already signed in with. It never sees or stores your password and does not read your cookies.
 
-It also reads the name of the account you are signed in with on each site, so the settings page can show which account the claims go to.
+It also reads the name of the account you are signed in with on each site, so the panel on the store page, the popup and the settings page can show which account the claims go to.
 
 In the background, about every six hours, it loads the current FAB limited-time giveaway from fab.com and the Unity weekly free asset from assetstore.unity.com. When you click Claim on a giveaway asset, or turn on Auto-Claim Monthly Free, the claim runs in a fab.com tab: one you already have open, or a background tab the extension opens and closes when it is done.
 

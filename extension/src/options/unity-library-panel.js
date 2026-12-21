@@ -162,7 +162,7 @@ function renderWindow(force) {
   for (let n = start; n < end; n++) {
     const item = visible[n];
     const deprecated = item.state && item.state !== 'published';
-    const thumb = item.icon || item.img || '';
+    const thumb = window.__euSafeImageUrl(item.icon || item.img);
     html += '<div class="eu-ulib-row">' +
       '<img loading="lazy" decoding="async" src="' + esc(thumb) + '" alt="">' +
       '<div class="eu-ulib-txt">' +

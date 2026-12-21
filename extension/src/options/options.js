@@ -28,7 +28,6 @@
     unityAutoPaginate: true,
     unityDelayBeforeNextPage: 10000,
     superhiveEnabled: true,
-    superhiveFreeOnly: true,
     superhiveEndlessPagination: false,
     superhiveHideNonFree: false,
     superhiveDelayBetweenAssets: 1200,
@@ -163,7 +162,6 @@
   const unityPaginateToggle = byId('opt-unity-auto-paginate');
   const unityPageDelayInput = byId('opt-unity-page-delay');
   const shEnableToggle = byId('opt-superhive-enable');
-  const shFreeOnlyToggle = byId('opt-superhive-free-only');
   const shEndlessToggle = byId('opt-superhive-endless');
   const shHidePaidToggle = byId('opt-superhive-hide-non-free');
   const shDelayInput = byId('opt-superhive-delay');
@@ -196,7 +194,6 @@
     unityPaginateToggle.checked = onByDefault(stored.unityAutoPaginate);
     unityPageDelayInput.value = truthy(stored.unityDelayBeforeNextPage, SETTINGS.unityDelayBeforeNextPage);
     if (shEnableToggle) shEnableToggle.checked = onByDefault(stored.superhiveEnabled);
-    if (shFreeOnlyToggle) shFreeOnlyToggle.checked = onByDefault(stored.superhiveFreeOnly);
     if (shEndlessToggle) shEndlessToggle.checked = !!stored.superhiveEndlessPagination;
     if (shHidePaidToggle) shHidePaidToggle.checked = !!stored.superhiveHideNonFree;
     if (shDelayInput) shDelayInput.value = truthy(stored.superhiveDelayBetweenAssets, SETTINGS.superhiveDelayBetweenAssets);
@@ -224,7 +221,6 @@
       unityAutoPaginate: unityPaginateToggle.checked,
       unityDelayBeforeNextPage: clamp(intOf(unityPageDelayInput, SETTINGS.unityDelayBeforeNextPage), 3000, 60000),
       superhiveEnabled: shEnableToggle ? shEnableToggle.checked : true,
-      superhiveFreeOnly: shFreeOnlyToggle ? shFreeOnlyToggle.checked : true,
       superhiveEndlessPagination: shEndlessToggle ? shEndlessToggle.checked : false,
       superhiveHideNonFree: shHidePaidToggle ? shHidePaidToggle.checked : false,
       superhiveDelayBetweenAssets: clamp(intOf(shDelayInput, SETTINGS.superhiveDelayBetweenAssets), 500, 10000),
@@ -280,9 +276,6 @@
     }
     if ('superhiveEnabled' in changes && shEnableToggle) {
       shEnableToggle.checked = onByDefault(changes.superhiveEnabled.newValue);
-    }
-    if ('superhiveFreeOnly' in changes && shFreeOnlyToggle) {
-      shFreeOnlyToggle.checked = onByDefault(changes.superhiveFreeOnly.newValue);
     }
     if ('superhiveEndlessPagination' in changes && shEndlessToggle) {
       shEndlessToggle.checked = !!changes.superhiveEndlessPagination.newValue;
@@ -404,9 +397,19 @@
     for (const site of ['fab', 'unity', 'superhive']) {
       const el = accountViews[site];
       if (!el) continue;
-      const name = accounts && accounts[site] && accounts[site].name;
-      el.textContent = name || translate('accounts_none');
+      const entry = accounts && accounts[site];
+      const name = entry && entry.name;
+      const signedOut = !name && entry && entry.checkedAt;
+      el.textContent = name || translate(signedOut ? 'accounts_signed_out' : 'accounts_none');
       el.classList.toggle('accounts-name--none', !name);
+    }
+    const target = byId('monthly-free-account');
+    if (target) {
+      const fab = accounts && accounts.fab;
+      if (fab && fab.name) target.textContent = translate('monthly_account_to', fab.name);
+      else if (fab && fab.checkedAt) target.textContent = translate('monthly_account_signed_out');
+      else target.textContent = translate('monthly_account_unknown');
+      target.classList.toggle('monthly-free-account--out', !(fab && fab.name));
     }
   };
 
@@ -690,7 +693,8 @@
   };
 
   const renderWeekly = (asset) => {
-    if (weeklyParts.image && asset.image) weeklyParts.image.src = asset.image;
+    const weeklyImage = window.__euSafeImageUrl(asset.image);
+    if (weeklyParts.image && weeklyImage) weeklyParts.image.src = weeklyImage;
     if (weeklyParts.subheading) weeklyParts.subheading.textContent = asset.subheading || '';
     if (weeklyParts.name) weeklyParts.name.textContent = asset.name || translate('assets_unknown');
     if (weeklyParts.desc) weeklyParts.desc.textContent = asset.description || '';
@@ -807,8 +811,8 @@
     card.innerHTML =
       `<a class="monthly-free-item-link" href="${escapeHtml(asset.url)}" target="_blank" rel="noopener">` +
         `<div class="monthly-free-item-image-wrap">` +
-          (asset.image
-            ? `<img src="${escapeHtml(asset.image)}" alt="${escapeHtml(asset.title)}" loading="lazy">`
+          (window.__euSafeImageUrl(asset.image)
+            ? `<img src="${escapeHtml(window.__euSafeImageUrl(asset.image))}" alt="${escapeHtml(asset.title)}" loading="lazy">`
             : '') +
         `</div>` +
         `<div class="monthly-free-item-info">` +

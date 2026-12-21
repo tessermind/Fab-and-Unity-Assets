@@ -184,6 +184,17 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   display: flex;
 }
 
+/* Account the claims go to */
+.eu-panel-account {
+  padding: 8px 18px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-wrap: anywhere;
+}
+
+.eu-panel-account.eu-account-out { color: #ffb4a8; }
+
 /* Panel header */
 .eu-panel-head {
   display: flex;

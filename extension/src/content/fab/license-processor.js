@@ -90,6 +90,7 @@
     utils.debug(`[License] Found ${fields.length} license fields.`);
 
     const options = { personal: null, professional: null };
+    const unnamed = [];
 
     for (const field of fields) {
       const label = field.querySelector('label.fabkit-FormField-label');
@@ -108,6 +109,13 @@
 
       if (tierName.includes('personal')) options.personal = descriptor;
       else if (tierName.includes('professional')) options.professional = descriptor;
+      else unnamed.push(descriptor);
+    }
+
+    // Tier names are translated on a non-English FAB; the dialog always lists
+    // Personal first and Professional second.
+    if (!options.personal && !options.professional && unnamed.length === 2) {
+      [options.personal, options.professional] = unnamed;
     }
 
     describeParsedTiers(options);
