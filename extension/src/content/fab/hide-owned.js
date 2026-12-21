@@ -162,7 +162,7 @@
   }
 
   ns.loadConfig().then(() => {
-    if (ns.config.hideOwnedAssets) scheduleStartup();
+    if (config.hideOwnedAssets) scheduleStartup();
   });
 
   try {

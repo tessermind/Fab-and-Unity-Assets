@@ -46,7 +46,8 @@ Open the extension settings, go to **SuperHive** and click **Grant Access**. Chr
 
 Right-click the extension icon and choose **Options**. There you can see:
 
-- the current FAB limited-time giveaway and the Unity weekly free asset with its coupon code;
+- the current FAB limited-time giveaway with a Claim button on each asset, and the Unity weekly free asset with its coupon code;
+- **Auto-Claim Monthly Free** on the Fab tab: the extension claims each new FAB giveaway by itself while you are signed in to fab.com;
 - your claim history for each store, with search and JSON export;
 - how many assets you have claimed and roughly how much they would have cost;
 - an optional index of the assets in your FAB and Unity libraries.

@@ -1,12 +1,13 @@
 // FAB monthly free content: reads the free-content blade feed, reconciles
 // ownership, and gates checks to one pass per third of the month.
-import { stripMarkup, readCache, writeCache, recordClaimed } from './helpers.js';
+import { stripMarkup, readCache, writeCache } from './helpers.js';
 
 const FREE_BLADE_URL = 'https://www.fab.com/i/blades/free_content_blade';
 
 export const MONTHLY_CACHE_KEY = 'fabMonthlyFreeCache';
 export const CHECK_SCHEDULE_KEY = 'fabMonthlyFreeSchedule';
-export const CLAIMED_KEY = 'fabMonthlyFreeClaimed';
+// v2: the first map was filled on click, before any claim happened.
+export const CLAIMED_KEY = 'fabMonthlyFreeClaimedV2';
 export const CLAIM_HISTORY_KEY = 'euClaimHistory';
 
 const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // rotation is monthly; half a day is safe
@@ -238,52 +239,12 @@ export const runScheduledCheck = async () => {
   return result;
 };
 
-export const claimAsset = async (assetUid) => {
+// Only called once FAB confirmed the asset is in the library (claimed now or
+// owned already); the claim history itself is written by the fab.com tab.
+export const markClaimed = async (assetUid) => {
   const claimed = await loadClaimedMap();
   claimed[assetUid] = Date.now();
   await saveClaimedMap(claimed);
-  await recordBackgroundClaim(assetUid);
-};
-
-// Enrich the background-confirmed claim with the scraped original price and
-// the cached signed-in identity, then feed the capped history and the
-// lifetime counters. The content script logs the same claim when a FAB tab
-// is involved, so an existing entry for this id suppresses the duplicate.
-const recordBackgroundClaim = async (assetUid) => {
-  try {
-    const cache = (await chrome.storage.local.get({ [MONTHLY_CACHE_KEY]: null }))[MONTHLY_CACHE_KEY];
-    const listing =
-      cache && Array.isArray(cache.assets)
-        ? cache.assets.find((asset) => asset.uid === assetUid)
-        : null;
-
-    const price =
-      listing && Number.isFinite(listing.originalPrice) && listing.originalPrice > 0
-        ? {
-            amount: Math.round(listing.originalPrice * 100) / 100,
-            currency: listing.originalPriceCurrency || 'USD',
-          }
-        : null;
-
-    const stored = await chrome.storage.local.get({ euAccounts: {} });
-    const accounts = stored.euAccounts && typeof stored.euAccounts === 'object' ? stored.euAccounts : {};
-    const fabAccount = accounts.fab;
-    const account =
-      fabAccount && typeof fabAccount.name === 'string' && fabAccount.name.trim()
-        ? { site: 'fab', name: fabAccount.name.trim() }
-        : null;
-
-    await recordClaimed({
-      id: assetUid,
-      name: listing ? listing.title : 'Unknown Asset',
-      source: 'fab',
-      url: listing ? listing.url : `https://www.fab.com/listings/${assetUid}`,
-      price,
-      account,
-    });
-  } catch {
-    /* accounting is best-effort; the claim itself already succeeded */
-  }
 };
 
 // The claimed map is authoritative; the visible history backstops it.

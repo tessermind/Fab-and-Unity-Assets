@@ -107,8 +107,14 @@
   "monthly_assets_count": {
     "message": "$1 assets"
   },
+  "monthly_claim_failed": {
+    "message": "Couldn't claim, try again"
+  },
   "monthly_claim_free": {
     "message": "Claim Free"
+  },
+  "monthly_claim_signed_out": {
+    "message": "Sign in to fab.com first"
   },
   "monthly_claimed": {
     "message": "Claimed"
@@ -154,6 +160,12 @@
   },
   "notif_monthly_title": {
     "message": "FAB Free Assets Available"
+  },
+  "notif_signin_message": {
+    "message": "Free FAB assets are waiting. Sign in to fab.com and they will be claimed on the next check."
+  },
+  "notif_signin_title": {
+    "message": "Sign in to FAB"
   },
   "onboarding_get_started": {
     "message": "Get Started"
@@ -228,7 +240,7 @@
     "message": "Auto-Claim Monthly Free"
   },
   "options_fab_auto_claim_desc": {
-    "message": "Automatically claim FAB limited-time free assets when detected (3x per month)"
+    "message": "Claim new FAB limited-time free assets in the background while you are signed in to fab.com"
   },
   "options_feature_tour": {
     "message": "Feature Tour"

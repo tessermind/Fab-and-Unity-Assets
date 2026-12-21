@@ -107,8 +107,14 @@
   "monthly_assets_count": {
     "message": "Ассетов: $1"
   },
+  "monthly_claim_failed": {
+    "message": "Не получилось, попробуйте ещё раз"
+  },
   "monthly_claim_free": {
     "message": "Забрать бесплатно"
+  },
+  "monthly_claim_signed_out": {
+    "message": "Сначала войдите на fab.com"
   },
   "monthly_claimed": {
     "message": "Получено"
@@ -154,6 +160,12 @@
   },
   "notif_monthly_title": {
     "message": "Доступны бесплатные ассеты FAB"
+  },
+  "notif_signin_message": {
+    "message": "Есть бесплатные ассеты FAB. Войдите на fab.com, и они будут получены при следующей проверке."
+  },
+  "notif_signin_title": {
+    "message": "Войдите в FAB"
   },
   "onboarding_get_started": {
     "message": "Начать"
@@ -228,7 +240,7 @@
     "message": "Автополучение ежемесячных раздач"
   },
   "options_fab_auto_claim_desc": {
-    "message": "Автоматически забирать бесплатные ассеты FAB с ограниченным временем действия при обнаружении (до 3 раз в месяц)"
+    "message": "Забирать новые бесплатные ассеты FAB в фоне, пока вы вошли на fab.com"
   },
   "options_feature_tour": {
     "message": "Обзор функций"

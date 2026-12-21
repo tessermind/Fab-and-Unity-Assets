@@ -851,39 +851,28 @@
     }
   };
 
+  // The card turns "Claimed" only after FAB confirmed it; the background runs
+  // the claim in a fab.com tab, so this can take a few seconds.
   const claimMonthlyAsset = (button) => {
     const uid = button.getAttribute('data-uid');
-    const url = button.getAttribute('data-url');
     const name = button.getAttribute('data-name');
     button.disabled = true;
     button.textContent = translate('monthly_claiming');
     button.classList.add('claiming');
 
-    chrome.runtime.sendMessage(
-      { type: 'CLAIM_MONTHLY_FREE', assetUid: uid, assetUrl: url, assetName: name },
-      (result) => {
-        if (chrome.runtime.lastError || !result || !result.success) {
-          button.disabled = false;
-          button.textContent = translate('monthly_claim_free');
-          button.classList.remove('claiming');
-          return;
-        }
-        // The claim settles asynchronously on the site; poll until it lands.
-        const poll = setInterval(() => {
-          chrome.runtime.sendMessage({ type: 'GET_CLAIMED_STATUS', assetUids: [uid] }, (map) => {
-            if (chrome.runtime.lastError) return;
-            if (map && map[uid]) {
-              clearInterval(poll);
-              markCardClaimed(button);
-            }
-          });
-        }, 2000);
-        setTimeout(() => {
-          clearInterval(poll);
-          if (!button.classList.contains('claimed')) markCardClaimed(button);
-        }, 30000);
-      },
-    );
+    chrome.runtime.sendMessage({ type: 'CLAIM_MONTHLY_FREE', assetUid: uid, assetName: name }, (result) => {
+      if (!chrome.runtime.lastError && result && result.success) {
+        markCardClaimed(button);
+        return;
+      }
+      const signedOut = result && result.error === 'signed_out';
+      button.classList.remove('claiming');
+      button.textContent = translate(signedOut ? 'monthly_claim_signed_out' : 'monthly_claim_failed');
+      setTimeout(() => {
+        button.disabled = false;
+        button.textContent = translate('monthly_claim_free');
+      }, 4000);
+    });
   };
 
   const renderMonthly = (data) => {

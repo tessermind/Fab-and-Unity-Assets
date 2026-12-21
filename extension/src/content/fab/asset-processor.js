@@ -1347,7 +1347,53 @@
     }
   };
 
+  // Claims requested by the background (giveaway "Claim" button, auto-claim).
+  // Same API path as the panel; the answer per id is what FAB reported:
+  // 'claimed', 'owned', or the failure reason.
+  async function claimListingsById(listings) {
+    if (state.isRunning) return { error: 'busy' };
+    const csrf = readCsrfToken();
+    if (!csrf) return { error: 'signed_out' };
+
+    state.shouldStop = false;
+    const wanted = listings.filter((item) => item && typeof item.id === 'string' && item.id);
+    const owned = await prefetchOwnedIds(wanted.map((item) => item.id));
+    const speed = effectiveSpeedSettings();
+    const shared = {
+      concurrency: 1,
+      basePaceMs: speed.apiClaimDelayMs,
+      paceMs: speed.apiClaimDelayMs,
+      nextSlotAt: 0,
+      rateLimitUntil: 0,
+      rateLimitHits: 0,
+      cleanStreak: 0,
+      blocked: false
+    };
+
+    const results = {};
+    for (const item of wanted) {
+      if (owned.has(item.id)) {
+        results[item.id] = 'owned';
+        continue;
+      }
+      const asset = { id: item.id, name: item.name || 'Unknown Asset', element: null };
+      const result = await claimOneViaApi(asset, csrf, shared);
+      if (result.outcome === 'claimed') {
+        logToClaimHistory(asset, result.license, result.price || null);
+        results[item.id] = 'claimed';
+      } else if (result.outcome === 'skipped' && result.reason === 'already_owned') {
+        results[item.id] = 'owned';
+      } else if (result.outcome === 'blocked') {
+        return { error: 'signed_out', results };
+      } else {
+        results[item.id] = result.reason || result.outcome;
+      }
+    }
+    return { results };
+  }
+
   ns.assetProcessor = {
+    claimListingsById,
     getFreeAssetCards: scanFreeCards,
     processCard: processSingleAsset,
     processAllAssets: claimAllFreeAssets,

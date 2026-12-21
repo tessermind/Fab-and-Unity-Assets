@@ -5,7 +5,7 @@ import { fetchWeeklyFreeAsset, WEEKLY_CACHE_KEY } from './unity-weekly-asset.js'
 import {
   fetchMonthlyFreeAssets,
   runScheduledCheck,
-  claimAsset,
+  markClaimed,
   isClaimed,
   listUnclaimed,
   MONTHLY_CACHE_KEY,
@@ -13,9 +13,8 @@ import {
   CLAIM_HISTORY_KEY,
 } from './fab-monthly-free.js';
 
-// Tabs with a live processing session / a claim tab awaiting confirmation.
+// Tabs with a live processing session.
 const siteSessions = new Map();
-const pendingClaims = new Map();
 
 // ── Superhive: optional host permission + lazily registered script ───
 // Granted lazily so an update never disables existing users; the content
@@ -273,31 +272,49 @@ function notifyProcessingError(tabId, site, errorText) {
 // ── Message routing ──────────────────────────────────────────────────
 const SUPPORTED_SITES = ['fab.com', 'assetstore.unity.com', 'superhivemarket.com'];
 
-function trackClaimTab(tab, assetUid, assetName) {
-  pendingClaims.set(tab.id, {
-    assetUid,
-    assetName,
-    startTime: Date.now(),
-  });
+// ── Claiming FAB giveaway assets ─────────────────────────────────────
+// The claim has to run on fab.com with the user's session and CSRF cookie,
+// so it goes through a fab.com tab: an open one, or a background tab opened
+// for the job and closed afterwards. Only what FAB confirms is marked claimed.
+const FAB_CLAIM_PAGE = 'https://www.fab.com/limited-time-free';
+const FAB_TAB_READY_MS = 45000;
+const LISTING_ID = /^[\w-]{1,64}$/;
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function askFabTab(tabId, listings) {
+  const deadline = Date.now() + FAB_TAB_READY_MS;
+  while (Date.now() < deadline) {
+    try {
+      const reply = await chrome.tabs.sendMessage(tabId, { type: 'FAB_CLAIM_LISTINGS', listings });
+      if (reply && reply.error !== 'not_ready') return reply;
+    } catch {
+      /* content script not injected yet */
+    }
+    await sleep(1500);
+  }
+  return { error: 'no_fab_tab' };
 }
 
-function confirmClaimFromTab(tabId) {
-  const claim = pendingClaims.get(tabId);
-  if (!claim) {
-    refreshBadge();
-    return;
+async function claimFabListings(listings) {
+  const open = await chrome.tabs.query({ url: 'https://www.fab.com/*' }).catch(() => []);
+  let tab = open.find((t) => t.status === 'complete') || open[0];
+  let openedByUs = false;
+  if (!tab) {
+    tab = await chrome.tabs.create({ url: FAB_CLAIM_PAGE, active: false });
+    openedByUs = true;
   }
-  pendingClaims.delete(tabId);
-  if (!claim.assetUid) {
+  try {
+    const reply = await askFabTab(tab.id, listings);
+    for (const [uid, outcome] of Object.entries(reply.results || {})) {
+      if (outcome === 'claimed' || outcome === 'owned') await markClaimed(uid);
+    }
+    return reply;
+  } finally {
+    if (openedByUs) chrome.tabs.remove(tab.id).catch(() => {});
     refreshBadge();
-    return;
   }
-  claimAsset(claim.assetUid).then(() => refreshBadge()).catch(() => refreshBadge());
-  notifyClaimed(claim.assetName);
 }
-
-// Only FAB listing pages may be opened on request from extension pages.
-const FAB_LISTING_URL = /^https:\/\/www\.fab\.com\/listings\/[\w-]+\/?$/i;
 
 const featureHandlers = {
   UPDATE_BADGE: async () => {
@@ -326,15 +343,15 @@ const featureHandlers = {
   },
 
   CLAIM_MONTHLY_FREE: async (message) => {
-    const { assetUid, assetUrl } = message;
-    const assetName = message.assetName || 'Unknown';
-    if (!assetUrl || !FAB_LISTING_URL.test(assetUrl)) {
-      return { success: false, error: chrome.i18n.getMessage('error_no_url') || 'No URL provided' };
-    }
-    claimAsset(assetUid).then(() => refreshBadge()).catch(() => {});
-    const tab = await chrome.tabs.create({ url: assetUrl, active: false });
-    trackClaimTab(tab, assetUid, assetName);
-    return { success: true, tabId: tab.id };
+    const assetUid = String(message.assetUid || '');
+    const assetName = String(message.assetName || 'Unknown').slice(0, 200);
+    if (!LISTING_ID.test(assetUid)) return { success: false, error: 'bad_id' };
+
+    const reply = await claimFabListings([{ id: assetUid, name: assetName }]);
+    const outcome = reply.results && reply.results[assetUid];
+    if (outcome === 'claimed') notifyClaimed(assetName);
+    if (outcome === 'claimed' || outcome === 'owned') return { success: true, outcome };
+    return { success: false, error: reply.error || outcome || 'claim_failed' };
   },
 
   GET_CLAIMED_STATUS: async (message) => {
@@ -359,21 +376,19 @@ const tabHandlers = {
   PROCESSING_COMPLETE: (tabId, message) => {
     const session = siteSessions.get(tabId);
     siteSessions.delete(tabId);
-    confirmClaimFromTab(tabId);
+    refreshBadge();
     notifyProcessingDone(tabId, session && session.site, message.summary);
     return { ok: true };
   },
 
   PROCESSING_STOPPED: (tabId) => {
     siteSessions.delete(tabId);
-    pendingClaims.delete(tabId);
     return { ok: true };
   },
 
   PROCESSING_ERROR: (tabId, message) => {
     const session = siteSessions.get(tabId);
     siteSessions.delete(tabId);
-    pendingClaims.delete(tabId);
     notifyProcessingError(tabId, session && session.site, message.error);
     return { ok: true };
   },
@@ -428,7 +443,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 // ── Tab bookkeeping ──────────────────────────────────────────────────
 chrome.tabs.onRemoved.addListener((tabId) => {
   siteSessions.delete(tabId);
-  pendingClaims.delete(tabId);
 });
 
 // Without the "tabs" permission the URL is only visible on our own hosts,
@@ -449,18 +463,49 @@ chrome.alarms.get(MONTHLY_ALARM_NAME).then((existing) => {
   }
 }).catch(() => {});
 
-// Open each unclaimed listing in a background tab, spaced so FAB is not
-// hammered with simultaneous claims.
+// "Auto-Claim Monthly Free": claim whatever in the current giveaway is not
+// in the library yet. Signed out, it asks the user to sign in, once per
+// giveaway, and tries again on the next check.
+const SIGNIN_NOTICE_KEY = 'fabAutoClaimSigninNotice';
+let autoClaimRunning = false;
+
 async function autoClaimAssets(assets) {
-  if (!assets || !assets.length) return;
+  if (autoClaimRunning || !assets || !assets.length) return;
   const unclaimed = await listUnclaimed(assets);
-  unclaimed.forEach((asset, index) => {
-    setTimeout(() => {
-      chrome.tabs.create({ url: asset.url, active: false }).then((tab) => {
-        trackClaimTab(tab, asset.uid, asset.title);
-      }).catch(() => {});
-    }, index * 5000);
-  });
+  if (!unclaimed.length) return;
+
+  autoClaimRunning = true;
+  try {
+    const reply = await claimFabListings(unclaimed.map((a) => ({ id: a.uid, name: a.title })));
+    for (const asset of unclaimed) {
+      if (reply.results && reply.results[asset.uid] === 'claimed') notifyClaimed(asset.title);
+    }
+    if (reply.error === 'signed_out') await askToSignIn(unclaimed);
+  } finally {
+    autoClaimRunning = false;
+  }
+}
+
+async function askToSignIn(assets) {
+  const stamp = assets.map((a) => a.uid).sort().join(',');
+  const stored = await chrome.storage.local.get({ [SIGNIN_NOTICE_KEY]: '' });
+  if (stored[SIGNIN_NOTICE_KEY] === stamp) return;
+  await chrome.storage.local.set({ [SIGNIN_NOTICE_KEY]: stamp });
+  chrome.notifications.create(`fab-signin-${Date.now()}`, {
+    type: 'basic',
+    iconUrl: NOTIF_ICON(),
+    title: chrome.i18n.getMessage('notif_signin_title') || 'Sign in to FAB',
+    message: chrome.i18n.getMessage('notif_signin_message')
+      || 'Free FAB assets are waiting. Sign in to fab.com and they will be claimed on the next check.',
+    priority: 1,
+  }).catch(() => {});
+}
+
+async function runFabAutoClaim() {
+  const { fabAutoClaim } = await chrome.storage.sync.get({ fabAutoClaim: false });
+  if (!fabAutoClaim) return;
+  const current = await fetchMonthlyFreeAssets(false);
+  if (current && current.success && current.data) await autoClaimAssets(current.data.assets);
 }
 
 function announceMonthlyAssets(data) {
@@ -481,13 +526,10 @@ function announceMonthlyAssets(data) {
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name !== MONTHLY_ALARM_NAME) return;
 
-  const fabCycle = chrome.storage.sync.get({ fabAutoClaim: false })
-    .then(async ({ fabAutoClaim }) => {
-      const result = await runScheduledCheck();
-      if (result && result.success && result.data) {
-        announceMonthlyAssets(result.data);
-        if (fabAutoClaim) autoClaimAssets(result.data.assets).catch(() => {});
-      }
+  const fabCycle = runScheduledCheck()
+    .then((result) => {
+      if (result && result.success && result.data) announceMonthlyAssets(result.data);
+      return runFabAutoClaim();
     })
     .catch((err) => console.warn('[Fab and Unity Assets] Alarm FAB check error:', err));
 
@@ -495,6 +537,13 @@ chrome.alarms.onAlarm.addListener((alarm) => {
     .catch((err) => console.warn('[Fab and Unity Assets] Alarm Unity fetch error:', err));
 
   Promise.allSettled([fabCycle, unityCycle]).then(() => refreshBadge());
+});
+
+// Turning auto-claim on claims the current giveaway right away.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && changes.fabAutoClaim && changes.fabAutoClaim.newValue === true) {
+    runFabAutoClaim().catch((err) => console.warn('[Fab and Unity Assets] Auto-claim error:', err));
+  }
 });
 
 // Paint the badge as soon as the worker boots.

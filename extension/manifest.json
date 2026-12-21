@@ -52,6 +52,7 @@
         "src/content/shared/controller.js",
         "src/content/fab/license-processor.js",
         "src/content/fab/asset-processor.js",
+        "src/content/fab/claim-relay.js",
         "src/content/fab/hide-owned.js",
         "src/content/fab/library-relay.js",
         "src/content/fab/index.js"

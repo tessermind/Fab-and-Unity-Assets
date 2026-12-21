@@ -32,10 +32,10 @@ Single purpose:
 Permission justification:
 - `storage`: Keeps the user's settings, claim history and lifetime counters in the browser.
 - `unlimitedStorage`: The optional library index stores the user's FAB and Unity library, which can be thousands of entries, in IndexedDB.
-- `alarms`: Checks the current FAB limited-time giveaway and the Unity weekly free asset every six hours.
+- `alarms`: Checks the current FAB limited-time giveaway and the Unity weekly free asset every six hours, and claims the FAB giveaway if the user turned on auto-claim.
 - `notifications`: Tells the user about a new FAB giveaway and when a claiming run finishes or fails.
 - `scripting`: Registers the Superhive content script only after the user grants the optional superhivemarket.com permission, and removes it when the permission is revoked.
-- Host permissions (`https://www.fab.com/*`, `https://assetstore.unity.com/*`): The panel runs on these stores and uses their own web endpoints, with the user's existing session, to find free assets, check which ones the user owns and claim them. The background script reads the current giveaways from the same two sites.
+- Host permissions (`https://www.fab.com/*`, `https://assetstore.unity.com/*`): The panel runs on these stores and uses their own web endpoints, with the user's existing session, to find free assets, check which ones the user owns and claim them. The background script reads the current giveaways from the same two sites, and for a giveaway claim it opens a fab.com tab in the background (closed when done) so the claim runs with the user's session.
 - Optional host permission (`https://superhivemarket.com/*`, `https://*.superhivemarket.com/*`): Requested only when the user clicks Grant Access; used to add free products to the user's cart. Nothing is bought.
 
 Remote code: **No, I am not using remote code.** All code is in the package; there is no eval and nothing is loaded from the network.
