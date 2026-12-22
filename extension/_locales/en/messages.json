@@ -53,6 +53,9 @@
   "controller_no_assets_page": {
     "message": "No free assets on this page"
   },
+  "controller_rate_limited": {
+    "message": "Rate limited, resuming in $1 s..."
+  },
   "controller_scanning": {
     "message": "Scanning..."
   },
@@ -94,6 +97,159 @@
   },
   "island_stats_line": {
     "message": "Claimed: $1 · Saved ≈ $2"
+  },
+  "lib_clear": {
+    "message": "Clear index"
+  },
+  "lib_clear_confirm": {
+    "message": "Delete the local $1 library index? Your $1 account is not affected."
+  },
+  "lib_counter": {
+    "message": "$1 of $2"
+  },
+  "lib_done": {
+    "message": "Synced $1 items: $2 new, $3 updated"
+  },
+  "lib_done_stale": {
+    "message": "Synced $1 items: $2 new, $3 updated, $4 no longer in library"
+  },
+  "lib_empty": {
+    "message": "Nothing indexed yet. Click Sync new to load your library."
+  },
+  "lib_err_generic": {
+    "message": "Sync failed: $1. Progress is kept, click Resume."
+  },
+  "lib_err_no_tab": {
+    "message": "Could not reach the $1 API. Open $2 in a tab, sign in, then click Resume."
+  },
+  "lib_fetching": {
+    "message": "Fetching... items: $1, pages: $2"
+  },
+  "lib_fetching_relay": {
+    "message": "Fetching through the fab.com tab... items: $1, pages: $2"
+  },
+  "lib_filter_all": {
+    "message": "$1 (all)"
+  },
+  "lib_filter_category": {
+    "message": "Category"
+  },
+  "lib_filter_engine": {
+    "message": "UE version"
+  },
+  "lib_filter_format": {
+    "message": "Format"
+  },
+  "lib_filter_seller": {
+    "message": "Seller"
+  },
+  "lib_filter_type": {
+    "message": "Type"
+  },
+  "lib_filter_year": {
+    "message": "Year"
+  },
+  "lib_full": {
+    "message": "Full sync"
+  },
+  "lib_full_title": {
+    "message": "Goes through every page of the library again"
+  },
+  "lib_has_update": {
+    "message": "update"
+  },
+  "lib_hide_deprecated": {
+    "message": "Hide deprecated"
+  },
+  "lib_hide_mature": {
+    "message": "Hide 18+"
+  },
+  "lib_no_date": {
+    "message": "no date"
+  },
+  "lib_no_match": {
+    "message": "Nothing matches."
+  },
+  "lib_not_in_library": {
+    "message": "not in library"
+  },
+  "lib_only_updates": {
+    "message": "Only with updates"
+  },
+  "lib_open": {
+    "message": "Open library ↗"
+  },
+  "lib_open_title": {
+    "message": "Open your library on $1"
+  },
+  "lib_page_size_fallback": {
+    "message": "Page size rejected, retrying with $1..."
+  },
+  "lib_rate_limited": {
+    "message": "Rate limited, waiting $1 s..."
+  },
+  "lib_reset": {
+    "message": "Reset"
+  },
+  "lib_resume": {
+    "message": "Resume"
+  },
+  "lib_search_fab": {
+    "message": "Search title, seller, type, format..."
+  },
+  "lib_search_unity": {
+    "message": "Search title, seller, category..."
+  },
+  "lib_sort_az": {
+    "message": "Title A-Z"
+  },
+  "lib_sort_new": {
+    "message": "Newest first"
+  },
+  "lib_sort_old": {
+    "message": "Oldest first"
+  },
+  "lib_sort_seller": {
+    "message": "Seller A-Z"
+  },
+  "lib_sort_size": {
+    "message": "Largest first"
+  },
+  "lib_sort_updated": {
+    "message": "Recently updated"
+  },
+  "lib_stop": {
+    "message": "Stop"
+  },
+  "lib_stopped": {
+    "message": "Stopped. Items in the index: $1"
+  },
+  "lib_summary": {
+    "message": "Items in the index: $1"
+  },
+  "lib_summary_synced": {
+    "message": "Items in the index: $1 · last synced $2"
+  },
+  "lib_sync_new": {
+    "message": "Sync new"
+  },
+  "lib_sync_new_title": {
+    "message": "Fetches only items added since the last sync"
+  },
+  "lib_title": {
+    "message": "$1 library"
+  },
+  "lib_toggle": {
+    "message": "Index my $1 library"
+  },
+  "lib_toggle_desc": {
+    "message": "Builds a searchable list of everything you own on $1, including assets claimed without this extension, with acquisition dates. The list stays on your computer. Off by default."
+  },
+  "lib_unfinished": {
+    "message": "Sync not finished, $1 items so far. Click Resume."
+  },
+  "lib_unknown_seller": {
+    "message": "unknown seller"
   },
   "manifest_description": {
     "message": "Claims free FAB and Unity Asset Store assets on the account you are signed in to. Not affiliated with Epic Games or Unity."
@@ -268,6 +424,9 @@
   },
   "options_history_clear": {
     "message": "Clear All"
+  },
+  "options_history_clear_confirm": {
+    "message": "Delete the $1 claim history ($2 entries)? This cannot be undone. Use Export first if you want a copy."
   },
   "options_history_empty": {
     "message": "No claimed assets yet. Start claiming to build your history."

@@ -55,11 +55,26 @@ const SCOPED_CSS = `
   text-align:center;padding:24px;opacity:.6;font-size:13px;pointer-events:none}
 `;
 
+const t = (key, ...subs) => {
+  const i18n = window.__euGrabber?.i18n;
+  return (i18n ? i18n.getMessage(key, subs) : chrome.i18n.getMessage(key, subs)) || key;
+};
+
+const STORE = 'FAB';
+
 const rowDate = (ts) => (
   ts
     ? new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: '2-digit' })
-    : 'no date'
+    : t('lib_no_date')
 );
+
+// The sync button flips between "Sync new" and "Resume"; keep its key current so
+// a live language switch re-translates the right label.
+function setSyncLabel(resume) {
+  const key = resume ? 'lib_resume' : 'lib_sync_new';
+  ui.sync.dataset.i18n = key;
+  ui.sync.textContent = t(key);
+}
 
 function buildPanel() {
   const section = document.createElement('section');
@@ -68,17 +83,15 @@ function buildPanel() {
 
   const heading = document.createElement('h2');
   heading.className = 'section-title';
-  heading.textContent = 'Library Index (FAB)';
+  heading.textContent = t('lib_title', STORE);
   section.appendChild(heading);
 
   const switchRow = document.createElement('div');
   switchRow.className = 'option-row';
   switchRow.innerHTML = [
     '<div class="option-info">',
-    '  <label class="option-label">Index My Library</label>',
-    '  <span class="option-desc">Scan everything you already own on FAB (not only what',
-    '    this extension claimed) into a local, searchable index with acquisition dates.',
-    '    Stays on your machine. Off by default.</span>',
+    `  <label class="option-label">${esc(t('lib_toggle', STORE))}</label>`,
+    `  <span class="option-desc">${esc(t('lib_toggle_desc', STORE))}</span>`,
     '</div>',
     '<div class="option-control">',
     '  <label class="toggle">',
@@ -94,21 +107,23 @@ function buildPanel() {
   body.style.display = 'none';
   body.innerHTML = [
     '<div class="eu-lib-bar">',
-    '  <button class="claim-history-btn" id="eu-lib-sync"',
-    '    title="Only fetches items newer than your last sync">Sync new</button>',
-    '  <button class="claim-history-btn" id="eu-lib-full"',
-    '    title="Re-walks every page">Full</button>',
-    '  <button class="claim-history-btn" id="eu-lib-cancel" style="display:none">Stop</button>',
+    '  <button class="claim-history-btn" id="eu-lib-sync" data-i18n="lib_sync_new"',
+    `    data-i18n-title="lib_sync_new_title" title="${esc(t('lib_sync_new_title'))}">${esc(t('lib_sync_new'))}</button>`,
+    '  <button class="claim-history-btn" id="eu-lib-full" data-i18n="lib_full"',
+    `    data-i18n-title="lib_full_title" title="${esc(t('lib_full_title'))}">${esc(t('lib_full'))}</button>`,
+    `  <button class="claim-history-btn" id="eu-lib-cancel" style="display:none" data-i18n="lib_stop">${esc(t('lib_stop'))}</button>`,
     '  <button class="claim-history-btn" id="eu-lib-json">JSON</button>',
     '  <button class="claim-history-btn" id="eu-lib-csv">CSV</button>',
-    '  <button class="claim-history-btn danger" id="eu-lib-clear">Clear index</button>',
+    `  <button class="claim-history-btn danger" id="eu-lib-clear" data-i18n="lib_clear">${esc(t('lib_clear'))}</button>`,
     '  <a class="claim-history-btn" id="eu-lib-open" target="_blank" rel="noopener"',
-    '    href="https://www.fab.com/library" title="Open your FAB library on fab.com">Open Library \u2197</a>',
+    `    href="https://www.fab.com/library" title="${esc(t('lib_open_title', 'fab.com'))}"`,
+    `    data-i18n="lib_open">${esc(t('lib_open'))}</a>`,
     '</div>',
     '<div class="eu-lib-status" id="eu-lib-status"></div>',
     '<div class="claim-history-search">',
     '  <span class="claim-history-search-icon">\u{1F50D}</span>',
-    '  <input type="text" id="eu-lib-q" placeholder="Search title, seller, type, format...">',
+    '  <input type="text" id="eu-lib-q" data-i18n-placeholder="lib_search_fab"',
+    `    placeholder="${esc(t('lib_search_fab'))}">`,
     '</div>',
     '<div class="eu-lib-bar">',
     '  <select class="eu-lib-sel" id="eu-lib-year"></select>',
@@ -117,17 +132,18 @@ function buildPanel() {
     '  <select class="eu-lib-sel" id="eu-lib-engine"></select>',
     '  <select class="eu-lib-sel" id="eu-lib-seller"></select>',
     '  <select class="eu-lib-sel" id="eu-lib-sort">',
-    '    <option value="new">Newest</option>',
-    '    <option value="old">Oldest</option>',
-    '    <option value="az">Title A-Z</option>',
-    '    <option value="seller">Seller A-Z</option>',
+    `    <option value="new" data-i18n="lib_sort_new">${esc(t('lib_sort_new'))}</option>`,
+    `    <option value="old" data-i18n="lib_sort_old">${esc(t('lib_sort_old'))}</option>`,
+    `    <option value="az" data-i18n="lib_sort_az">${esc(t('lib_sort_az'))}</option>`,
+    `    <option value="seller" data-i18n="lib_sort_seller">${esc(t('lib_sort_seller'))}</option>`,
     '  </select>',
-    '  <label class="eu-lib-chip"><input type="checkbox" id="eu-lib-mature"> hide 18+</label>',
-    '  <button class="claim-history-btn" id="eu-lib-reset">Reset</button>',
+    '  <label class="eu-lib-chip"><input type="checkbox" id="eu-lib-mature">',
+    `    <span data-i18n="lib_hide_mature">${esc(t('lib_hide_mature'))}</span></label>`,
+    `  <button class="claim-history-btn" id="eu-lib-reset" data-i18n="lib_reset">${esc(t('lib_reset'))}</button>`,
     '</div>',
     '<div class="eu-lib-list" id="eu-lib-list">',
     '  <div class="eu-lib-sizer" id="eu-lib-sizer"><div class="eu-lib-rows" id="eu-lib-rowswin"></div></div>',
-    '  <div class="eu-lib-msg" id="eu-lib-msg">Hit <b>Sync new</b> to pull your library.</div>',
+    '  <div class="eu-lib-msg" id="eu-lib-msg"></div>',
     '</div>',
   ].join('');
   section.appendChild(body);
@@ -153,11 +169,11 @@ function renderWindow(force) {
       '<div class="eu-lib-txt">' +
         '<a class="eu-lib-t" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
           esc(item.title) + '</a>' +
-        '<div class="eu-lib-sub">' + esc(item.seller || 'unknown seller') +
+        '<div class="eu-lib-sub">' + esc(item.seller || t('lib_unknown_seller')) +
           (item.type ? '<span class="eu-lib-tag">' + esc(item.type) + '</span>' : '') +
           (item.formats && item.formats.length
             ? '<span class="eu-lib-tag">' + esc(item.formats[0]) + '</span>' : '') +
-          (item.stale ? '<span class="eu-lib-tag">not in library</span>' : '') +
+          (item.stale ? '<span class="eu-lib-tag">' + esc(t('lib_not_in_library')) + '</span>' : '') +
           (item.mature ? '<span class="eu-lib-tag">18+</span>' : '') +
         '</div>' +
       '</div>' +
@@ -174,9 +190,7 @@ function commitWindow(rows) {
   ui.sizer.style.height = `${rows.length * ROW_HEIGHT}px`;
   ui.hint.style.display = rows.length ? 'none' : '';
   if (!rows.length) {
-    ui.hint.textContent = catalog.length
-      ? 'Nothing matches.'
-      : 'Nothing indexed yet. Hit Sync new to pull your library.';
+    ui.hint.textContent = t(catalog.length ? 'lib_no_match' : 'lib_empty');
   }
   ui.list.scrollTop = 0;
   firstRendered = -1;
@@ -184,6 +198,9 @@ function commitWindow(rows) {
 }
 
 /* ---------------- filters ---------------- */
+
+// Some listings come without a seller or title; sort them last instead of throwing.
+const byText = (a, b) => String(a || '\uffff').localeCompare(String(b || '\uffff'));
 
 // One-time lowercase haystack so search never re-joins strings per keystroke.
 function attachHaystack(item) {
@@ -206,7 +223,7 @@ function populateDropdown(select, label, values) {
   const options = Array.from(tallies.entries())
     .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 
-  select.innerHTML = `<option value="">${esc(label)} (all)</option>` +
+  select.innerHTML = `<option value="">${esc(t('lib_filter_all', label))}</option>` +
     options.map(([value, n]) =>
       `<option value="${esc(value)}">${esc(value)} \u00b7 ${n}</option>`).join('');
 
@@ -215,7 +232,7 @@ function populateDropdown(select, label, values) {
 
 function buildDropdowns() {
   const years = catalog.map((i) => i.acquiredYear).filter(Boolean).sort((a, b) => b - a);
-  populateDropdown(ui.year, 'Year', years);
+  populateDropdown(ui.year, t('lib_filter_year'), years);
   // Chronological beats by-count for year pickers.
   const yearOptions = Array.from(ui.year.options).slice(1)
     .sort((a, b) => Number(b.value) - Number(a.value));
@@ -223,10 +240,10 @@ function buildDropdowns() {
   yearOptions.forEach((option) => ui.year.appendChild(option));
   ui.year.value = keepYear;
 
-  populateDropdown(ui.type, 'Type', catalog.map((i) => i.type));
-  populateDropdown(ui.format, 'Format', catalog.flatMap((i) => i.formats || []));
-  populateDropdown(ui.engine, 'UE version', catalog.flatMap((i) => i.engines || []));
-  populateDropdown(ui.seller, 'Seller', catalog.map((i) => i.seller));
+  populateDropdown(ui.type, t('lib_filter_type'), catalog.map((i) => i.type));
+  populateDropdown(ui.format, t('lib_filter_format'), catalog.flatMap((i) => i.formats || []));
+  populateDropdown(ui.engine, t('lib_filter_engine'), catalog.flatMap((i) => i.engines || []));
+  populateDropdown(ui.seller, t('lib_filter_seller'), catalog.map((i) => i.seller));
 }
 
 function filterAndSort() {
@@ -253,13 +270,13 @@ function filterAndSort() {
   const mode = ui.sort.value;
   picked.sort(
     mode === 'old' ? (a, b) => (a.acquiredAt || Infinity) - (b.acquiredAt || Infinity)
-      : mode === 'az' ? (a, b) => a.title.localeCompare(b.title)
+      : mode === 'az' ? (a, b) => byText(a.title, b.title)
         : mode === 'seller'
-          ? (a, b) => a.seller.localeCompare(b.seller) || a.title.localeCompare(b.title)
+          ? (a, b) => byText(a.seller, b.seller) || byText(a.title, b.title)
           : (a, b) => (b.acquiredAt || 0) - (a.acquiredAt || 0),
   );
 
-  ui.counter.textContent = `${picked.length} / ${catalog.length} products`;
+  ui.counter.textContent = t('lib_counter', picked.length, catalog.length);
   commitWindow(picked);
 }
 
@@ -276,31 +293,30 @@ async function refreshSummary() {
   const [totals, lastSync] = await Promise.all([countBySource(), getMeta('fab:lastSyncedAt')]);
   const fabCount = totals.counts.fab || 0;
   ui.status.classList.remove('error');
-  ui.status.textContent = fabCount
-    ? `${fabCount} FAB items indexed` +
-      (lastSync ? ` \u00b7 last synced ${new Date(lastSync).toLocaleString()}` : '')
-    : '';
+  ui.status.textContent = !fabCount ? ''
+    : lastSync ? t('lib_summary_synced', fabCount, new Date(lastSync).toLocaleString())
+      : t('lib_summary', fabCount);
 }
 
 /* ---------------- sync ---------------- */
 
 function jobProgressText(job) {
   if (job.note === 'rate_limited') {
-    return `Rate limited, backing off ${Math.round(job.waitMs / 1000)}s...`;
+    return t('lib_rate_limited', Math.round(job.waitMs / 1000));
   }
   if (job.status === 'running') {
-    return `Fetching... ${job.seen} items over ${job.pages} page(s)` +
-      (job.mode === 'relay' ? ' (via fab.com tab)' : '');
+    return t(job.mode === 'relay' ? 'lib_fetching_relay' : 'lib_fetching', job.seen, job.pages);
   }
-  if (job.status === 'cancelled') return `Stopped. ${job.seen} items indexed so far.`;
+  if (job.status === 'cancelled') return t('lib_stopped', job.seen);
   if (job.status === 'done') {
-    return `Synced ${job.seen} items \u00b7 ${job.inserted} new, ${job.updated} updated` +
-      (job.flaggedStale ? ` \u00b7 ${job.flaggedStale} no longer in library` : '');
+    return job.flaggedStale
+      ? t('lib_done_stale', job.seen, job.inserted, job.updated, job.flaggedStale)
+      : t('lib_done', job.seen, job.inserted, job.updated);
   }
   if (job.status === 'error') {
     return job.error === 'no_fab_tab'
-      ? 'Could not reach the FAB API from the extension. Open fab.com in a tab (logged in), then hit Resume.'
-      : `Sync failed: ${job.error}. Progress kept, hit Resume.`;
+      ? t('lib_err_no_tab', STORE, 'fab.com')
+      : t('lib_err_generic', job.error);
   }
   return '';
 }
@@ -323,7 +339,7 @@ async function runSync({ full, resume }) {
   ui.cancel.style.display = 'none';
   ui.sync.disabled = false;
   ui.full.disabled = false;
-  ui.sync.textContent = outcome.ok ? 'Sync new' : 'Resume';
+  setSyncLabel(!outcome.ok);
 
   await reloadCatalog();
 }
@@ -376,8 +392,8 @@ async function setPanelVisible(on, persist) {
 
   const job = await getSyncJob();
   if (job && job.cursorPath && job.status !== 'done') {
-    ui.sync.textContent = 'Resume';
-    ui.status.textContent = `Unfinished sync: ${job.seen} items so far. Hit Resume.`;
+    setSyncLabel(true);
+    ui.status.textContent = t('lib_unfinished', job.seen);
   }
 }
 
@@ -439,10 +455,10 @@ function install() {
   ui.csv.addEventListener('click', dumpCsv);
 
   ui.clear.addEventListener('click', async () => {
-    if (!confirm('Delete the local FAB library index? Your FAB account is untouched.')) return;
+    if (!confirm(t('lib_clear_confirm', STORE))) return;
     await clearSource('fab');
     await chrome.storage.local.remove('fabLibrarySyncJob');
-    ui.sync.textContent = 'Sync new';
+    setSyncLabel(false);
     await reloadCatalog();
     await refreshSummary();
   });
@@ -472,6 +488,21 @@ function install() {
   }, { passive: true });
 
   window.addEventListener('resize', () => renderWindow(true));
+
+  // localizeDocument() covers the data-i18n nodes; the rest is built from code.
+  const relocalize = () => {
+    section.querySelector('.section-title').textContent = t('lib_title', STORE);
+    section.querySelector('.option-label').textContent = t('lib_toggle', STORE);
+    section.querySelector('.option-desc').textContent = t('lib_toggle_desc', STORE);
+    find('#eu-lib-open').title = t('lib_open_title', 'fab.com');
+    if (ui.body.style.display === 'none') return;
+    buildDropdowns();
+    filterAndSort();
+    refreshSummary();
+  };
+  document.addEventListener('i18n-ready', relocalize);
+  document.addEventListener('i18n-locale-changed', relocalize);
+  if (window.__euGrabber?.i18n?._ready) relocalize();
 
   chrome.storage.sync.get({ [SETTING_KEY]: false }).then((cfg) => {
     ui.toggle.checked = !!cfg[SETTING_KEY];

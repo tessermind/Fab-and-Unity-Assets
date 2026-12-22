@@ -67,11 +67,29 @@ const SCOPED_CSS = `
   text-align:center;padding:24px;opacity:.6;font-size:13px;pointer-events:none}
 `;
 
+const t = (key, ...subs) => {
+  const i18n = window.__euGrabber?.i18n;
+  return (i18n ? i18n.getMessage(key, subs) : chrome.i18n.getMessage(key, subs)) || key;
+};
+
+const STORE = 'Unity Asset Store';
+
 const rowDate = (ts) => (
   ts
     ? new Date(ts).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: '2-digit' })
-    : 'no date'
+    : t('lib_no_date')
 );
+
+// The sync button flips between "Sync new" and "Resume"; keep its key current so
+// a live language switch re-translates the right label.
+function setSyncLabel(resume) {
+  const key = resume ? 'lib_resume' : 'lib_sync_new';
+  ui.sync.dataset.i18n = key;
+  ui.sync.textContent = t(key);
+}
+
+// Some listings come without a seller or title; sort them last instead of throwing.
+const byText = (a, b) => String(a || '\uffff').localeCompare(String(b || '\uffff'));
 
 function buildPanel() {
   const section = document.createElement('section');
@@ -80,17 +98,15 @@ function buildPanel() {
 
   const heading = document.createElement('h2');
   heading.className = 'section-title';
-  heading.textContent = 'Library Index (Unity)';
+  heading.textContent = t('lib_title', 'Unity');
   section.appendChild(heading);
 
   const switchRow = document.createElement('div');
   switchRow.className = 'option-row';
   switchRow.innerHTML = [
     '<div class="option-info">',
-    '  <label class="option-label">Index My Unity Library</label>',
-    '  <span class="option-desc">Scan everything you already own on the Unity Asset Store',
-    '    (not only what this extension claimed) into a local, searchable index with',
-    '    acquisition dates. Stays on your machine. Off by default.</span>',
+    `  <label class="option-label">${esc(t('lib_toggle', 'Unity'))}</label>`,
+    `  <span class="option-desc">${esc(t('lib_toggle_desc', STORE))}</span>`,
     '</div>',
     '<div class="option-control">',
     '  <label class="toggle">',
@@ -106,41 +122,45 @@ function buildPanel() {
   body.style.display = 'none';
   body.innerHTML = [
     '<div class="eu-ulib-bar">',
-    '  <button class="claim-history-btn" id="eu-ulib-sync"',
-    '    title="Only fetches items newer than your last sync">Sync new</button>',
-    '  <button class="claim-history-btn" id="eu-ulib-full"',
-    '    title="Re-walks every page">Full</button>',
-    '  <button class="claim-history-btn" id="eu-ulib-cancel" style="display:none">Stop</button>',
+    '  <button class="claim-history-btn" id="eu-ulib-sync" data-i18n="lib_sync_new"',
+    `    data-i18n-title="lib_sync_new_title" title="${esc(t('lib_sync_new_title'))}">${esc(t('lib_sync_new'))}</button>`,
+    '  <button class="claim-history-btn" id="eu-ulib-full" data-i18n="lib_full"',
+    `    data-i18n-title="lib_full_title" title="${esc(t('lib_full_title'))}">${esc(t('lib_full'))}</button>`,
+    `  <button class="claim-history-btn" id="eu-ulib-cancel" style="display:none" data-i18n="lib_stop">${esc(t('lib_stop'))}</button>`,
     '  <button class="claim-history-btn" id="eu-ulib-json">JSON</button>',
     '  <button class="claim-history-btn" id="eu-ulib-csv">CSV</button>',
-    '  <button class="claim-history-btn danger" id="eu-ulib-clear">Clear index</button>',
+    `  <button class="claim-history-btn danger" id="eu-ulib-clear" data-i18n="lib_clear">${esc(t('lib_clear'))}</button>`,
     '  <a class="claim-history-btn" id="eu-ulib-open" target="_blank" rel="noopener"',
-    '    href="https://assetstore.unity.com/account/assets" title="Open your Unity library on assetstore.unity.com">Open Library \u2197</a>',
+    `    href="https://assetstore.unity.com/account/assets" title="${esc(t('lib_open_title', 'assetstore.unity.com'))}"`,
+    `    data-i18n="lib_open">${esc(t('lib_open'))}</a>`,
     '</div>',
     '<div class="eu-ulib-status" id="eu-ulib-status"></div>',
     '<div class="claim-history-search">',
     '  <span class="claim-history-search-icon">\u{1F50D}</span>',
-    '  <input type="text" id="eu-ulib-q" placeholder="Search title, seller, category...">',
+    '  <input type="text" id="eu-ulib-q" data-i18n-placeholder="lib_search_unity"',
+    `    placeholder="${esc(t('lib_search_unity'))}">`,
     '</div>',
     '<div class="eu-ulib-bar">',
     '  <select class="eu-ulib-sel" id="eu-ulib-year"></select>',
     '  <select class="eu-ulib-sel" id="eu-ulib-seller"></select>',
     '  <select class="eu-ulib-sel" id="eu-ulib-category"></select>',
     '  <select class="eu-ulib-sel" id="eu-ulib-sort">',
-    '    <option value="new">Newest</option>',
-    '    <option value="old">Oldest</option>',
-    '    <option value="az">Title A-Z</option>',
-    '    <option value="seller">Seller A-Z</option>',
-    '    <option value="updated">Recently updated</option>',
-    '    <option value="size">Largest size</option>',
+    `    <option value="new" data-i18n="lib_sort_new">${esc(t('lib_sort_new'))}</option>`,
+    `    <option value="old" data-i18n="lib_sort_old">${esc(t('lib_sort_old'))}</option>`,
+    `    <option value="az" data-i18n="lib_sort_az">${esc(t('lib_sort_az'))}</option>`,
+    `    <option value="seller" data-i18n="lib_sort_seller">${esc(t('lib_sort_seller'))}</option>`,
+    `    <option value="updated" data-i18n="lib_sort_updated">${esc(t('lib_sort_updated'))}</option>`,
+    `    <option value="size" data-i18n="lib_sort_size">${esc(t('lib_sort_size'))}</option>`,
     '  </select>',
-    '  <label class="eu-ulib-chip"><input type="checkbox" id="eu-ulib-outdated"> only updates</label>',
-    '  <label class="eu-ulib-chip"><input type="checkbox" id="eu-ulib-deprecated"> hide deprecated</label>',
-    '  <button class="claim-history-btn" id="eu-ulib-reset">Reset</button>',
+    '  <label class="eu-ulib-chip"><input type="checkbox" id="eu-ulib-outdated">',
+    `    <span data-i18n="lib_only_updates">${esc(t('lib_only_updates'))}</span></label>`,
+    '  <label class="eu-ulib-chip"><input type="checkbox" id="eu-ulib-deprecated">',
+    `    <span data-i18n="lib_hide_deprecated">${esc(t('lib_hide_deprecated'))}</span></label>`,
+    `  <button class="claim-history-btn" id="eu-ulib-reset" data-i18n="lib_reset">${esc(t('lib_reset'))}</button>`,
     '</div>',
     '<div class="eu-ulib-list" id="eu-ulib-list">',
     '  <div class="eu-ulib-sizer" id="eu-ulib-sizer"><div class="eu-ulib-rows" id="eu-ulib-rowswin"></div></div>',
-    '  <div class="eu-ulib-msg" id="eu-ulib-msg">Hit <b>Sync new</b> to pull your Unity library.</div>',
+    '  <div class="eu-ulib-msg" id="eu-ulib-msg"></div>',
     '</div>',
   ].join('');
   section.appendChild(body);
@@ -168,12 +188,12 @@ function renderWindow(force) {
       '<div class="eu-ulib-txt">' +
         '<a class="eu-ulib-t" href="' + esc(item.url) + '" target="_blank" rel="noopener">' +
           esc(item.title) + '</a>' +
-        '<div class="eu-ulib-sub">' + esc(item.seller || 'unknown seller') +
+        '<div class="eu-ulib-sub">' + esc(item.seller || t('lib_unknown_seller')) +
           (item.size ? ' \u00b7 ' + esc(humanSize(item.size)) : '') +
           (item.version ? '<span class="eu-ulib-tag">v' + esc(item.version) + '</span>' : '') +
-          (item.outdated ? '<span class="eu-ulib-tag upd">update</span>' : '') +
+          (item.outdated ? '<span class="eu-ulib-tag upd">' + esc(t('lib_has_update')) + '</span>' : '') +
           (deprecated ? '<span class="eu-ulib-tag dep">' + esc(item.state) + '</span>' : '') +
-          (item.stale ? '<span class="eu-ulib-tag">not in library</span>' : '') +
+          (item.stale ? '<span class="eu-ulib-tag">' + esc(t('lib_not_in_library')) + '</span>' : '') +
         '</div>' +
       '</div>' +
       '<div class="eu-ulib-date">' + esc(rowDate(item.acquiredAt)) + '</div>' +
@@ -189,9 +209,7 @@ function commitWindow(rows) {
   ui.sizer.style.height = `${rows.length * ROW_HEIGHT}px`;
   ui.hint.style.display = rows.length ? 'none' : '';
   if (!rows.length) {
-    ui.hint.textContent = catalog.length
-      ? 'Nothing matches.'
-      : 'Nothing indexed yet. Hit Sync new to pull your Unity library.';
+    ui.hint.textContent = t(catalog.length ? 'lib_no_match' : 'lib_empty');
   }
   ui.list.scrollTop = 0;
   firstRendered = -1;
@@ -220,7 +238,7 @@ function populateDropdown(select, label, values) {
   const options = Array.from(tallies.entries())
     .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
 
-  select.innerHTML = `<option value="">${esc(label)} (all)</option>` +
+  select.innerHTML = `<option value="">${esc(t('lib_filter_all', label))}</option>` +
     options.map(([value, n]) =>
       `<option value="${esc(value)}">${esc(value)} \u00b7 ${n}</option>`).join('');
 
@@ -229,7 +247,7 @@ function populateDropdown(select, label, values) {
 
 function buildDropdowns() {
   const years = catalog.map((i) => i.acquiredYear).filter(Boolean).sort((a, b) => b - a);
-  populateDropdown(ui.year, 'Year', years);
+  populateDropdown(ui.year, t('lib_filter_year'), years);
   // Chronological beats by-count for year pickers.
   const yearOptions = Array.from(ui.year.options).slice(1)
     .sort((a, b) => Number(b.value) - Number(a.value));
@@ -237,8 +255,8 @@ function buildDropdowns() {
   yearOptions.forEach((option) => ui.year.appendChild(option));
   ui.year.value = keepYear;
 
-  populateDropdown(ui.seller, 'Seller', catalog.map((i) => i.seller));
-  populateDropdown(ui.category, 'Category', catalog.flatMap((i) => i.labels || []));
+  populateDropdown(ui.seller, t('lib_filter_seller'), catalog.map((i) => i.seller));
+  populateDropdown(ui.category, t('lib_filter_category'), catalog.flatMap((i) => i.labels || []));
 }
 
 function filterAndSort() {
@@ -263,15 +281,15 @@ function filterAndSort() {
   const mode = ui.sort.value;
   picked.sort(
     mode === 'old' ? (a, b) => (a.acquiredAt || Infinity) - (b.acquiredAt || Infinity)
-      : mode === 'az' ? (a, b) => a.title.localeCompare(b.title)
+      : mode === 'az' ? (a, b) => byText(a.title, b.title)
         : mode === 'seller'
-          ? (a, b) => a.seller.localeCompare(b.seller) || a.title.localeCompare(b.title)
+          ? (a, b) => byText(a.seller, b.seller) || byText(a.title, b.title)
           : mode === 'updated' ? (a, b) => (b.updated || 0) - (a.updated || 0)
             : mode === 'size' ? (a, b) => (b.size || 0) - (a.size || 0)
             : (a, b) => (b.acquiredAt || 0) - (a.acquiredAt || 0),
   );
 
-  ui.counter.textContent = `${picked.length} / ${catalog.length} products`;
+  ui.counter.textContent = t('lib_counter', picked.length, catalog.length);
   commitWindow(picked);
 }
 
@@ -288,34 +306,33 @@ async function refreshSummary() {
   const [totals, lastSync] = await Promise.all([countBySource(), getMeta('unity:lastSyncedAt')]);
   const unityCount = totals.counts.unity || 0;
   ui.status.classList.remove('error');
-  ui.status.textContent = unityCount
-    ? `${unityCount} Unity items indexed` +
-      (lastSync ? ` \u00b7 last synced ${new Date(lastSync).toLocaleString()}` : '')
-    : '';
+  ui.status.textContent = !unityCount ? ''
+    : lastSync ? t('lib_summary_synced', unityCount, new Date(lastSync).toLocaleString())
+      : t('lib_summary', unityCount);
 }
 
 /* ---------------- sync ---------------- */
 
 function jobProgressText(job) {
   if (job.note === 'rate_limited') {
-    return `Rate limited, backing off ${Math.round(job.waitMs / 1000)}s...`;
+    return t('lib_rate_limited', Math.round(job.waitMs / 1000));
   }
   if (job.note === 'page_size_fallback') {
-    return `Page size rejected, retrying at ${job.size}...`;
+    return t('lib_page_size_fallback', job.size);
   }
   if (job.status === 'running') {
-    return `Fetching... ${job.seen}${job.total ? ' / ' + job.total : ''}` +
-      ` items over ${job.page} page(s)`;
+    return t('lib_fetching', job.total ? `${job.seen} / ${job.total}` : job.seen, job.page);
   }
-  if (job.status === 'cancelled') return `Stopped. ${job.seen} items indexed so far.`;
+  if (job.status === 'cancelled') return t('lib_stopped', job.seen);
   if (job.status === 'done') {
-    return `Synced ${job.seen} items \u00b7 ${job.inserted} new, ${job.updated} updated` +
-      (job.flaggedStale ? ` \u00b7 ${job.flaggedStale} no longer in library` : '');
+    return job.flaggedStale
+      ? t('lib_done_stale', job.seen, job.inserted, job.updated, job.flaggedStale)
+      : t('lib_done', job.seen, job.inserted, job.updated);
   }
   if (job.status === 'error') {
     return job.error === 'no_unity_tab'
-      ? 'Could not reach the Unity API. Open assetstore.unity.com in a tab (logged in), then hit Resume.'
-      : `Sync failed: ${job.error}. Progress kept, hit Resume.`;
+      ? t('lib_err_no_tab', 'Unity', 'assetstore.unity.com')
+      : t('lib_err_generic', job.error);
   }
   return '';
 }
@@ -338,7 +355,7 @@ async function runSync({ full, resume }) {
   ui.cancel.style.display = 'none';
   ui.sync.disabled = false;
   ui.full.disabled = false;
-  ui.sync.textContent = outcome.ok ? 'Sync new' : 'Resume';
+  setSyncLabel(!outcome.ok);
 
   await reloadCatalog();
 }
@@ -394,8 +411,8 @@ async function setPanelVisible(on, persist) {
 
   const job = await getSyncJob();
   if (job && (job.page || 0) > 0 && job.status !== 'done') {
-    ui.sync.textContent = 'Resume';
-    ui.status.textContent = `Unfinished sync: ${job.seen} items so far. Hit Resume.`;
+    setSyncLabel(true);
+    ui.status.textContent = t('lib_unfinished', job.seen);
   }
 }
 
@@ -456,10 +473,10 @@ function install() {
   ui.csv.addEventListener('click', dumpCsv);
 
   ui.clear.addEventListener('click', async () => {
-    if (!confirm('Delete the local Unity library index? Your Unity account is untouched.')) return;
+    if (!confirm(t('lib_clear_confirm', 'Unity'))) return;
     await clearSource('unity');
     await chrome.storage.local.remove('unityLibrarySyncJob');
-    ui.sync.textContent = 'Sync new';
+    setSyncLabel(false);
     await reloadCatalog();
     await refreshSummary();
   });
@@ -491,6 +508,21 @@ function install() {
   }, { passive: true });
 
   window.addEventListener('resize', () => renderWindow(true));
+
+  // localizeDocument() covers the data-i18n nodes; the rest is built from code.
+  const relocalize = () => {
+    section.querySelector('.section-title').textContent = t('lib_title', 'Unity');
+    section.querySelector('.option-label').textContent = t('lib_toggle', 'Unity');
+    section.querySelector('.option-desc').textContent = t('lib_toggle_desc', STORE);
+    find('#eu-ulib-open').title = t('lib_open_title', 'assetstore.unity.com');
+    if (ui.body.style.display === 'none') return;
+    buildDropdowns();
+    filterAndSort();
+    refreshSummary();
+  };
+  document.addEventListener('i18n-ready', relocalize);
+  document.addEventListener('i18n-locale-changed', relocalize);
+  if (window.__euGrabber?.i18n?._ready) relocalize();
 
   chrome.storage.sync.get({ [SETTING_KEY]: false }).then((cfg) => {
     ui.toggle.checked = !!cfg[SETTING_KEY];

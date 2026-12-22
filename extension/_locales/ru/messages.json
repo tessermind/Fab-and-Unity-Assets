@@ -53,6 +53,9 @@
   "controller_no_assets_page": {
     "message": "На этой странице нет бесплатных ассетов"
   },
+  "controller_rate_limited": {
+    "message": "Сайт ограничил запросы, продолжу через $1 с..."
+  },
   "controller_scanning": {
     "message": "Сканирование..."
   },
@@ -94,6 +97,159 @@
   },
   "island_stats_line": {
     "message": "Получено: $1 · Сэкономлено ≈ $2"
+  },
+  "lib_clear": {
+    "message": "Очистить индекс"
+  },
+  "lib_clear_confirm": {
+    "message": "Удалить локальный индекс библиотеки $1? Ваш аккаунт $1 это не затронет."
+  },
+  "lib_counter": {
+    "message": "$1 из $2"
+  },
+  "lib_done": {
+    "message": "Синхронизировано: $1, новых $2, обновлено $3"
+  },
+  "lib_done_stale": {
+    "message": "Синхронизировано: $1, новых $2, обновлено $3, больше нет в библиотеке: $4"
+  },
+  "lib_empty": {
+    "message": "Индекс пуст. Нажмите «Синхронизировать новое», чтобы загрузить библиотеку."
+  },
+  "lib_err_generic": {
+    "message": "Синхронизация не удалась: $1. Прогресс сохранён, нажмите «Продолжить»."
+  },
+  "lib_err_no_tab": {
+    "message": "Нет доступа к API $1. Откройте $2 во вкладке, войдите и нажмите «Продолжить»."
+  },
+  "lib_fetching": {
+    "message": "Загрузка... ассетов: $1, страниц: $2"
+  },
+  "lib_fetching_relay": {
+    "message": "Загрузка через вкладку fab.com... ассетов: $1, страниц: $2"
+  },
+  "lib_filter_all": {
+    "message": "$1 (все)"
+  },
+  "lib_filter_category": {
+    "message": "Категория"
+  },
+  "lib_filter_engine": {
+    "message": "Версия UE"
+  },
+  "lib_filter_format": {
+    "message": "Формат"
+  },
+  "lib_filter_seller": {
+    "message": "Продавец"
+  },
+  "lib_filter_type": {
+    "message": "Тип"
+  },
+  "lib_filter_year": {
+    "message": "Год"
+  },
+  "lib_full": {
+    "message": "Полная синхронизация"
+  },
+  "lib_full_title": {
+    "message": "Заново проходит все страницы библиотеки"
+  },
+  "lib_has_update": {
+    "message": "есть обновление"
+  },
+  "lib_hide_deprecated": {
+    "message": "Скрыть снятые с продажи"
+  },
+  "lib_hide_mature": {
+    "message": "Скрыть 18+"
+  },
+  "lib_no_date": {
+    "message": "без даты"
+  },
+  "lib_no_match": {
+    "message": "Ничего не найдено."
+  },
+  "lib_not_in_library": {
+    "message": "нет в библиотеке"
+  },
+  "lib_only_updates": {
+    "message": "Только с обновлениями"
+  },
+  "lib_open": {
+    "message": "Открыть библиотеку ↗"
+  },
+  "lib_open_title": {
+    "message": "Открыть вашу библиотеку на $1"
+  },
+  "lib_page_size_fallback": {
+    "message": "Сайт не принял размер страницы, пробую $1..."
+  },
+  "lib_rate_limited": {
+    "message": "Сайт ограничил запросы, жду $1 с..."
+  },
+  "lib_reset": {
+    "message": "Сбросить"
+  },
+  "lib_resume": {
+    "message": "Продолжить"
+  },
+  "lib_search_fab": {
+    "message": "Поиск по названию, продавцу, типу, формату..."
+  },
+  "lib_search_unity": {
+    "message": "Поиск по названию, продавцу, категории..."
+  },
+  "lib_sort_az": {
+    "message": "По названию"
+  },
+  "lib_sort_new": {
+    "message": "Сначала новые"
+  },
+  "lib_sort_old": {
+    "message": "Сначала старые"
+  },
+  "lib_sort_seller": {
+    "message": "По продавцу"
+  },
+  "lib_sort_size": {
+    "message": "Сначала большие"
+  },
+  "lib_sort_updated": {
+    "message": "Недавно обновлённые"
+  },
+  "lib_stop": {
+    "message": "Стоп"
+  },
+  "lib_stopped": {
+    "message": "Остановлено. В индексе: $1"
+  },
+  "lib_summary": {
+    "message": "В индексе: $1"
+  },
+  "lib_summary_synced": {
+    "message": "В индексе: $1 · последняя синхронизация $2"
+  },
+  "lib_sync_new": {
+    "message": "Синхронизировать новое"
+  },
+  "lib_sync_new_title": {
+    "message": "Загружает только то, что появилось после прошлой синхронизации"
+  },
+  "lib_title": {
+    "message": "Библиотека $1"
+  },
+  "lib_toggle": {
+    "message": "Индексировать библиотеку $1"
+  },
+  "lib_toggle_desc": {
+    "message": "Собирает список с поиском по всему, что у вас есть на $1, включая ассеты, полученные без расширения, с датами получения. Список хранится только на вашем компьютере. По умолчанию выключено."
+  },
+  "lib_unfinished": {
+    "message": "Синхронизация не закончена, загружено $1. Нажмите «Продолжить»."
+  },
+  "lib_unknown_seller": {
+    "message": "продавец неизвестен"
   },
   "manifest_description": {
     "message": "Забирает бесплатные ассеты FAB и Unity Asset Store на аккаунт, под которым вы вошли. Не связано с Epic Games и Unity."
@@ -268,6 +424,9 @@
   },
   "options_history_clear": {
     "message": "Очистить всё"
+  },
+  "options_history_clear_confirm": {
+    "message": "Удалить историю получений $1 (записей: $2)? Отменить это нельзя. Если нужна копия, сначала нажмите «Экспорт»."
   },
   "options_history_empty": {
     "message": "Полученных ассетов пока нет. Начните собирать их, чтобы здесь появилась история."

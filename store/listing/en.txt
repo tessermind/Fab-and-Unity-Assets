@@ -2,6 +2,8 @@ Fab and Unity Assets claims the free assets on FAB (fab.com) and the Unity Asset
 
 FAB gives away a few assets for a limited time several times a month, and the Unity Asset Store has a weekly free asset with a coupon code. Both are easy to miss, and a catalog of free assets takes a long time to claim one by one.
 
+The panel on the store page, the toolbar popup and the settings page show the name of the account you are signed in to, or say that you are not signed in.
+
 ON FAB
 Open a catalog page such as Limited-Time Free. A small panel at the top of the page lists the free assets you don't own yet. Press Start and the extension adds them to your library one at a time, with pauses between claims. It picks the license you prefer (Personal or Professional) and switches to the other one when only that one is free. Assets already in your library can be hidden from the catalog.
 

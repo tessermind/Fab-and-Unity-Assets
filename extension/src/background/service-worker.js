@@ -134,11 +134,11 @@ function badgeLabel(total) {
 function badgeTooltip(fabPending, unityPending) {
   if (fabPending > 0 && unityPending > 0) {
     return chrome.i18n.getMessage('badge_title_both', [String(fabPending)])
-      || `${fabPending} unclaimed FAB free asset(s), 1 new Unity weekly asset`;
+      || `Unclaimed FAB free assets: ${fabPending}. New Unity weekly asset: 1`;
   }
   if (fabPending > 0) {
     return chrome.i18n.getMessage('badge_title_fab', [String(fabPending)])
-      || `${fabPending} unclaimed FAB free asset(s)`;
+      || `Unclaimed FAB free assets: ${fabPending}`;
   }
   if (unityPending > 0) {
     return chrome.i18n.getMessage('badge_title_unity') || '1 new Unity weekly asset';

@@ -627,10 +627,17 @@
 
     if (view.clear) {
       view.clear.addEventListener('click', async () => {
-        history = history.filter((entry) => entry.source !== source);
+        const count = history.filter((entry) => entry.source === source).length;
+        if (!count) return;
+        const storeName = { fab: 'FAB', unity: 'Unity', superhive: 'Superhive' }[source] || source;
+        if (!confirm(translate('options_history_clear_confirm', storeName, count))) return;
+        const kept = history.filter((entry) => entry.source !== source);
         try {
-          await chrome.storage.local.set({ [HISTORY_KEY]: history });
-        } catch (_) {}
+          await chrome.storage.local.set({ [HISTORY_KEY]: kept });
+          history = kept;
+        } catch (err) {
+          console.error(LOG, 'Clearing claim history failed:', err);
+        }
         renderAllClaims();
       });
     }

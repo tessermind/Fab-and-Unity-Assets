@@ -628,7 +628,7 @@
       const remaining = untilTs - Date.now();
       if (remaining <= 0) break;
       const secs = Math.max(1, Math.ceil(remaining / 1000));
-      state.statusText = `Rate limited — resuming in ${secs}s...`;
+      state.statusText = t('controller_rate_limited', String(secs));
       await waitWithStop(Math.min(remaining, 500));
     }
   }
