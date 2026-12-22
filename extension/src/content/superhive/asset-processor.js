@@ -471,7 +471,7 @@
     if (config.superhiveEndlessPagination && !paging.done) {
       if (paging.paused && !paging.bypassGate) {
         state.statusText = t('superhive_status_cart_gate', String(state.assetsFound.length));
-        utils.log(`[Superhive] Paging paused (${state.assetsFound.length} products loaded). Click "Cart Loaded Products" to proceed or "Load More Pages" to continue pagination.`);
+        utils.log(`[Superhive] Paging paused (${state.assetsFound.length} products loaded). Click "Add loaded products to cart" to proceed or "Load More Pages" to continue pagination.`);
         syncPanelGateButtons();
         return;
       }
@@ -481,7 +481,7 @@
       }
       if (!paging.done && !paging.bypassGate) {
         state.statusText = t('superhive_status_cart_gate', String(state.assetsFound.length));
-        utils.log('[Superhive] Pagination paused — click "Cart Loaded Products" to proceed or "Load More Pages" to continue pagination.', 'warn');
+        utils.log('[Superhive] Pagination paused — click "Add loaded products to cart" to proceed or "Load More Pages" to continue pagination.', 'warn');
         syncPanelGateButtons();
         return;
       }

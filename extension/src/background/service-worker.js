@@ -243,7 +243,7 @@ function notifyProcessingDone(tabId, site, summary) {
     chrome.notifications.create(`grab-complete-${tabId}`, {
       type: 'basic',
       iconUrl: NOTIF_ICON(),
-      title: chrome.i18n.getMessage('notif_complete_title', [name]) || `${name} Auto Redeem Complete`,
+      title: chrome.i18n.getMessage('notif_complete_title', [name]) || `${name}: claiming finished`,
       message: summary || 'Processing finished.',
       priority: 2,
       requireInteraction: true,
@@ -259,7 +259,7 @@ function notifyProcessingError(tabId, site, errorText) {
     chrome.notifications.create(`grab-error-${tabId}`, {
       type: 'basic',
       iconUrl: NOTIF_ICON(),
-      title: chrome.i18n.getMessage('notif_error_title', [name]) || `${name} Auto Redeem Error`,
+      title: chrome.i18n.getMessage('notif_error_title', [name]) || `${name}: claiming failed`,
       message: errorText || chrome.i18n.getMessage('notif_error_default') || 'An error occurred during processing.',
       priority: 2,
       requireInteraction: true,
